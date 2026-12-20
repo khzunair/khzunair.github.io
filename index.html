@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="https://khzunair.github.io/" />
     <meta name="author" content="Zunair Bin Zubair" />
-    <meta name="theme-color" content="#06060b" />
+    <meta name="theme-color" content="#fbfaf7" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Zunair Bin Zubair" />
@@ -38,8 +38,8 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
     <link rel="stylesheet" href="/styles.css" />
     <script>document.documentElement.classList.add("js");</script>
     <script src="/script.js" defer></script>
@@ -47,37 +47,112 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "@id": "https://khzunair.github.io/",
-        "url": "https://khzunair.github.io/",
-        "name": "Zunair Bin Zubair | React Native & Full-Stack Developer",
-        "mainEntity": {
-          "@type": "Person",
-          "@id": "https://khzunair.github.io/#person",
-          "name": "Zunair Bin Zubair",
-          "url": "https://khzunair.github.io/",
-          "image": "https://khzunair.github.io/assets/img/zunair-bin-zubair.webp",
-          "jobTitle": "React Native & Full-Stack Engineer",
-          "description": "Pakistan-based React Native and full-stack engineer who troubleshoots mobile apps, builds Node.js APIs and creates tools for managing leads, quotes and follow-ups.",
-          "email": "mailto:zunairkhawajaa@gmail.com",
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "University of Gujrat"
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://khzunair.github.io/",
+            "url": "https://khzunair.github.io/",
+            "name": "Zunair Bin Zubair | React Native & Full-Stack Developer",
+            "inLanguage": "en",
+            "mainEntity": { "@id": "https://khzunair.github.io/#person" }
           },
-          "knowsAbout": [
-            "React Native",
-            "React",
-            "Next.js",
-            "Node.js",
-            "Firebase",
-            "PostgreSQL",
-            "CRM workflows"
-          ],
-          "sameAs": [
-            "https://github.com/khzunair",
-            "https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/"
-          ]
-        }
+          {
+            "@type": "Person",
+            "@id": "https://khzunair.github.io/#person",
+            "name": "Zunair Bin Zubair",
+            "url": "https://khzunair.github.io/",
+            "image": "https://khzunair.github.io/assets/img/zunair-bin-zubair.webp",
+            "jobTitle": "React Native & Full-Stack Engineer",
+            "description": "Pakistan-based React Native and full-stack engineer who troubleshoots mobile apps, builds Node.js APIs and creates tools for managing leads, quotes and follow-ups. Available for remote projects and USD-paid roles.",
+            "email": "mailto:zunairkhawajaa@gmail.com",
+            "telephone": "+923324543705",
+            "homeLocation": { "@type": "Country", "name": "Pakistan" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Gujrat" },
+            "knowsAbout": [
+              "React Native",
+              "React",
+              "Next.js",
+              "Node.js",
+              "Firebase push notifications",
+              "PostgreSQL",
+              "CRM and inquiry workflows"
+            ],
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "React Native troubleshooting and maintenance",
+                  "description": "Diagnosis and fixes for React Native apps: deep links, sign-in failures and push notifications that open the wrong screen."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Full-stack product development",
+                  "description": "React or Next.js interfaces connected to Node.js APIs, Firebase or PostgreSQL, inside an existing codebase."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "CRM and business automation",
+                  "description": "Systems that collect inquiry details, assign an owner and track the next follow-up."
+                }
+              }
+            ],
+            "sameAs": [
+              "https://github.com/khzunair",
+              "https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://dawnprowear.com/#organization",
+            "name": "Dawn Prowear",
+            "url": "https://dawnprowear.com/",
+            "description": "Custom team uniforms and sportswear.",
+            "founder": { "@id": "https://khzunair.github.io/#person" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://khzunair.github.io/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does Zunair Bin Zubair do?",
+                "acceptedAnswer": { "@type": "Answer", "text": "I am a React Native and full-stack engineer based in Pakistan. I troubleshoot and maintain React Native apps, build features that connect React or Next.js front ends to Node.js, Firebase or PostgreSQL, and build simple CRM tools for tracking inquiries, quotes and follow-ups." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you fix a React Native app that someone else built?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most of my troubleshooting work is on existing apps. I start with a diagnosis: steps to reproduce the problem, the cause and a proposed fix. When the scope is unclear, diagnosis and implementation are separate pieces of work." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with clients outside Pakistan?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. I work remotely with founders, agencies and small businesses, and I am available for remote projects and USD-paid remote roles. I am in Pakistan Standard Time (UTC+5)." }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you price a project?",
+                "acceptedAnswer": { "@type": "Answer", "text": "I scope each project after a short conversation about the problem, your stack and your deadline. I do not publish fixed prices because the work varies." }
+              },
+              {
+                "@type": "Question",
+                "name": "Which technologies do you work with?",
+                "acceptedAnswer": { "@type": "Answer", "text": "React Native, React, Next.js, Node.js, Express, Firebase, PostgreSQL, MongoDB, Supabase and TypeScript, plus Bunny.net and Cloudinary for media." }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact Zunair Bin Zubair?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Email zunairkhawajaa@gmail.com, or call or message on WhatsApp at +92 332 4543705." }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -96,6 +171,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
+          <a class="btn btn-primary nav-cta" href="#contact">Discuss a project</a>
         </nav>
       </div>
     </header>
@@ -108,20 +184,26 @@
               <img
                 src="/assets/img/zunair-bin-zubair-168.webp"
                 alt="Portrait of Zunair Bin Zubair"
-                width="56"
-                height="56"
+                width="64"
+                height="64"
                 fetchpriority="high"
               />
-              <span><strong>Zunair Bin Zubair</strong> · React Native &amp; Full-Stack Engineer</span>
+              <span>
+                <strong class="identity-name">Zunair Bin Zubair</strong>
+                <span class="role-chip">React Native &amp; Full-Stack Engineer</span>
+              </span>
             </p>
-            <h1 id="hero-title">I build and fix mobile apps and automate the work behind them.</h1>
+            <h1 id="hero-title">I build and <span class="hl">fix</span> mobile apps and <span class="hl-indigo">automate</span> the work behind them.</h1>
             <p class="lede">
               I help teams troubleshoot React Native apps, connect APIs and build tools for managing
               leads, quotes and follow-ups.
             </p>
             <p class="availability">Based in Pakistan · Available for remote projects and USD-paid roles</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#contact">Discuss a project</a>
+              <a class="btn btn-primary" href="#contact">
+                Discuss a project
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
               <a class="btn btn-ghost" href="#work">View case studies</a>
             </div>
           </div>
@@ -131,20 +213,20 @@
             <ul>
               <li>
                 <a href="/work/tameer-ai/">
-                  <strong>Tameer.ai</strong>
-                  A mobile marketplace, web platform and internal CRM.
+                  <span class="logo-tile tile-teal"><img src="/assets/img/brands/tameer-ai-mark.svg" alt="" width="26" height="32" style="width: 26px" /></span>
+                  <span><strong>Tameer.ai</strong>A mobile marketplace, web platform and internal CRM.</span>
                 </a>
               </li>
               <li>
                 <a href="/work/dawn-prowear/">
-                  <strong>Dawn Prowear</strong>
-                  My sportswear business and its quote-request workflow.
+                  <span class="logo-tile tile-amber"><img src="/assets/img/brands/dawn-prowear-mark.webp" alt="" width="34" height="34" /></span>
+                  <span><strong>Dawn Prowear</strong>My sportswear business and its quote-request workflow.</span>
                 </a>
               </li>
               <li>
                 <a href="/work/mededport/">
-                  <strong>MedEdPort</strong>
-                  Sign-up verification and video publishing for medical professionals.
+                  <span class="logo-tile tile-indigo" aria-hidden="true">Med</span>
+                  <span><strong>MedEdPort</strong>Sign-up verification and video publishing for medical professionals.</span>
                 </a>
               </li>
             </ul>
@@ -163,6 +245,9 @@
 
           <div class="grid-3">
             <article class="card service">
+              <span class="icon-badge badge-indigo">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+              </span>
               <h3>React Native troubleshooting and maintenance</h3>
               <dl>
                 <dt>The problem</dt>
@@ -185,11 +270,15 @@
               <a
                 class="card-link"
                 href="mailto:zunairkhawajaa@gmail.com?subject=React%20Native%20issue&amp;body=What%20is%20happening%3A%0D%0A%0D%0AHow%20to%20reproduce%20it%3A%0D%0A%0D%0AReact%20Native%20version%20and%20platforms%3A%0D%0A"
-                >Describe your React Native issue</a
-              >
+                >Describe your React Native issue
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
             </article>
 
-            <article class="card service">
+            <article class="card service accent-teal">
+              <span class="icon-badge badge-teal">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
+              </span>
               <h3>Full-stack product development</h3>
               <dl>
                 <dt>The problem</dt>
@@ -211,11 +300,15 @@
               <a
                 class="card-link"
                 href="mailto:zunairkhawajaa@gmail.com?subject=Feature%20or%20integration&amp;body=What%20you%20want%20to%20build%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
-                >Discuss a feature or integration</a
-              >
+                >Discuss a feature or integration
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
             </article>
 
-            <article class="card service">
+            <article class="card service accent-amber">
+              <span class="icon-badge badge-amber">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M5 20h16" /></svg>
+              </span>
               <h3>CRM and business automation</h3>
               <dl>
                 <dt>The problem</dt>
@@ -233,16 +326,57 @@
                   <span class="tag-note">Illustrative</span> An apparel shop gets a request for 40 team
                   jerseys but cannot quote until the customer sends artwork. The inquiry is saved with
                   quantity and deadline, assigned to one person and marked “waiting for artwork” with a
-                  reminder date, so it does not go quiet.
+                  reminder date. I run this kind of workflow at
+                  <a href="https://dawnprowear.com/">Dawn Prowear, my custom uniform business</a>.
                 </dd>
               </dl>
               <a
                 class="card-link"
                 href="mailto:zunairkhawajaa@gmail.com?subject=Inquiry%20and%20follow-up%20workflow&amp;body=How%20inquiries%20arrive%20today%3A%0D%0A%0D%0AWho%20handles%20them%3A%0D%0A%0D%0AWhat%20gets%20missed%3A%0D%0A"
-                >Talk about your inquiry workflow</a
-              >
+                >Talk about your inquiry workflow
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section id="process" class="section section-alt" aria-labelledby="process-title">
+        <div class="container">
+          <span class="label">How it works</span>
+          <h2 id="process-title">How a project starts</h2>
+          <ol class="steps grid-3">
+            <li>
+              <div class="card">
+                <p class="step-num"></p>
+                <h3>Send me the problem</h3>
+                <p class="muted">
+                  Email or WhatsApp a short description: what is broken or needed, your stack and your
+                  deadline. Screenshots or a screen recording help.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="card">
+                <p class="step-num"></p>
+                <h3>Diagnosis and scope</h3>
+                <p class="muted">
+                  I reproduce the issue or map the feature, then tell you what is causing it, what the
+                  fix involves and what I need from you.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div class="card">
+                <p class="step-num"></p>
+                <h3>Fix and handover</h3>
+                <p class="muted">
+                  I implement the agreed work in your repository and explain what changed, so your
+                  team can maintain it.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -257,6 +391,9 @@
 
           <div class="grid-3">
             <article class="card case">
+              <div class="case-media media-teal">
+                <img src="/assets/img/brands/tameer-ai-logo.svg" alt="Tameer.ai logo" width="164" height="40" />
+              </div>
               <div class="case-body">
                 <p class="meta">Employment · Mobile, web and CRM</p>
                 <h3><a href="/work/tameer-ai/">Tameer.ai construction marketplace</a></h3>
@@ -271,29 +408,39 @@
                   <li>Next.js</li>
                   <li>Node.js</li>
                 </ul>
-                <a class="card-link" href="/work/tameer-ai/">Read the Tameer.ai case study</a>
+                <a class="card-link" href="/work/tameer-ai/">Read the Tameer.ai case study
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+                ></a>
               </div>
             </article>
 
             <article class="card case">
+              <div class="case-media media-amber">
+                <img src="/assets/img/brands/dawn-prowear-wordmark.webp" alt="Dawn Prowear logo" width="360" height="77" style="max-height: 46px" />
+              </div>
               <div class="case-body">
                 <p class="meta">Founder project · Quote workflow</p>
                 <h3><a href="/work/dawn-prowear/">Dawn Prowear quote workflow</a></h3>
                 <p class="muted">
                   My custom sportswear business. The site takes a buyer from choosing apparel to
                   sending quantity, artwork and a deadline, so a quote can be prepared without a long
-                  back-and-forth.
+                  back-and-forth. Visit <a href="https://dawnprowear.com/">dawnprowear.com</a>.
                 </p>
                 <ul class="tags">
                   <li>Quote requests</li>
                   <li>Browser tools</li>
                   <li>Inquiry tracking</li>
                 </ul>
-                <a class="card-link" href="/work/dawn-prowear/">Read the Dawn Prowear case study</a>
+                <a class="card-link" href="/work/dawn-prowear/">Read the Dawn Prowear case study
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+                ></a>
               </div>
             </article>
 
             <article class="card case">
+              <div class="case-media media-indigo">
+                <span class="text-logo" aria-hidden="true">MedEd<span>Port</span></span>
+              </div>
               <div class="case-body">
                 <p class="meta">Remote contract (US) · 2023–2024</p>
                 <h3><a href="/work/mededport/">MedEdPort video platform</a></h3>
@@ -308,14 +455,16 @@
                   <li>MongoDB</li>
                   <li>Cloudinary</li>
                 </ul>
-                <a class="card-link" href="/work/mededport/">Read the MedEdPort case study</a>
+                <a class="card-link" href="/work/mededport/">Read the MedEdPort case study
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+                ></a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="projects" class="section" aria-labelledby="projects-title">
+      <section id="projects" class="section section-alt" aria-labelledby="projects-title">
         <div class="container">
           <span class="label">Other projects</span>
           <h2 id="projects-title">Smaller and earlier work</h2>
@@ -383,6 +532,9 @@
             </article>
 
             <article class="card">
+              <span class="icon-badge badge-green">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>
+              </span>
               <p class="meta">Project · 2025</p>
               <h3>Career Navigator</h3>
               <p class="muted">
@@ -398,6 +550,9 @@
             </article>
 
             <article class="card">
+              <span class="icon-badge badge-rose">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M6 16c.6-1.6 1.7-2.5 3-2.5s2.4.9 3 2.5M14 9h4M14 13h4" /></svg>
+              </span>
               <p class="meta">Paid freelance · 2023</p>
               <h3>Contact management system</h3>
               <p class="muted">
@@ -464,34 +619,64 @@
         </div>
       </section>
 
-      <section id="skills" class="section" aria-labelledby="skills-title">
+      <section id="skills" class="section section-alt" aria-labelledby="skills-title">
         <div class="container">
           <span class="label">Skills</span>
           <h2 id="skills-title">Technical skills</h2>
           <div class="skill-groups">
-            <div>
-              <h3>Mobile &amp; frontend</h3>
-              <p class="muted">React Native, React, Next.js, Redux Toolkit, Tailwind CSS, Material UI, Ant Design</p>
+            <div class="card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary)"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+                Mobile &amp; frontend
+              </h3>
+              <ul class="chips">
+                <li>React Native</li><li>React</li><li>Next.js</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Material UI</li><li>Ant Design</li>
+              </ul>
             </div>
-            <div>
-              <h3>Backend &amp; APIs</h3>
-              <p class="muted">Node.js, Express, REST, GraphQL, Firebase, Flask</p>
+            <div class="card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--teal)"><rect x="3" y="4" width="18" height="6" rx="1.5" /><rect x="3" y="14" width="18" height="6" rx="1.5" /><path d="M7 7h.01M7 17h.01" /></svg>
+                Backend &amp; APIs
+              </h3>
+              <ul class="chips">
+                <li>Node.js</li><li>Express</li><li>REST</li><li>GraphQL</li><li>Firebase</li><li>Flask</li>
+              </ul>
             </div>
-            <div>
-              <h3>Databases</h3>
-              <p class="muted">PostgreSQL, MongoDB, MySQL, Firestore</p>
+            <div class="card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--amber-ink)"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>
+                Databases
+              </h3>
+              <ul class="chips">
+                <li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Firestore</li><li>Supabase</li>
+              </ul>
             </div>
-            <div>
-              <h3>Languages</h3>
-              <p class="muted">JavaScript, TypeScript, Python, Java</p>
+            <div class="card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: #b4234a"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg>
+                Languages
+              </h3>
+              <ul class="chips">
+                <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li>
+              </ul>
             </div>
-            <div>
-              <h3>AI</h3>
-              <p class="muted">OpenAI and Gemini APIs, RAG, TensorFlow, scikit-learn</p>
+            <div class="card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: #0b7a3b"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2" /><circle cx="12" cy="12" r="3" /></svg>
+                AI
+              </h3>
+              <ul class="chips">
+                <li>OpenAI API</li><li>Gemini API</li><li>RAG</li><li>TensorFlow</li><li>scikit-learn</li>
+              </ul>
             </div>
-            <div>
-              <h3>Tools &amp; hosting</h3>
-              <p class="muted">Git, Vercel, Heroku, Bunny.net, Cloudinary, Postman</p>
+            <div class="card">
+              <h3>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primary)"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" /></svg>
+                Tools &amp; hosting
+              </h3>
+              <ul class="chips">
+                <li>Git</li><li>Vercel</li><li>Heroku</li><li>Bunny.net</li><li>Cloudinary</li><li>Postman</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -503,6 +688,9 @@
           <h2 id="leadership-title">Beyond client work</h2>
           <div class="grid-2">
             <article class="card">
+              <span class="icon-badge badge-indigo">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 19c.8-3 3.2-5 6-5s5.2 2 6 5M15 14.5c2.4 0 4.4 1.6 5 4.5" /></svg>
+              </span>
               <p class="meta">2024 – 2025</p>
               <h3>General Secretary, Hayatian Computing Society</h3>
               <p class="muted">
@@ -511,6 +699,9 @@
               </p>
             </article>
             <article class="card">
+              <span class="icon-badge badge-amber">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+              </span>
               <p class="meta">April 2025</p>
               <h3>Campus Ambassador, DAIRA’25</h3>
               <p class="muted">
@@ -523,7 +714,7 @@
         </div>
       </section>
 
-      <section id="about" class="section" aria-labelledby="about-title">
+      <section id="about" class="section section-alt" aria-labelledby="about-title">
         <div class="container narrow">
           <span class="label">About</span>
           <h2 id="about-title">About me</h2>
@@ -534,14 +725,15 @@
           </p>
           <p>
             Much of my recent work was on Tameer.ai, where I built the mobile app and worked across
-            the web platform, CRM and backend. I also run Dawn Prowear, a custom sportswear business
-            that works with manufacturing partners in Sialkot. Handling its inquiries myself is where
-            my interest in quote and follow-up workflows comes from.
+            the web platform, CRM and backend. I also run
+            <a href="https://dawnprowear.com/">Dawn Prowear</a>, a custom team uniform and sportswear
+            business that works with manufacturing partners in Sialkot. Handling its inquiries myself
+            is where my interest in quote and follow-up workflows comes from.
           </p>
           <dl class="facts">
             <div>
               <dt>Location</dt>
-              <dd>Pakistan</dd>
+              <dd>Pakistan (UTC+5)</dd>
             </div>
             <div>
               <dt>Works</dt>
@@ -559,13 +751,94 @@
         </div>
       </section>
 
-      <section id="contact" class="section" aria-labelledby="contact-title">
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container narrow faq">
+          <span class="label">FAQ</span>
+          <h2 id="faq-title">Questions people ask</h2>
+          <details>
+            <summary>What does Zunair Bin Zubair do?</summary>
+            <p>
+              I am a React Native and full-stack engineer based in Pakistan. I troubleshoot and
+              maintain React Native apps, build features that connect React or Next.js front ends to
+              Node.js, Firebase or PostgreSQL, and build simple CRM tools for tracking inquiries,
+              quotes and follow-ups.
+            </p>
+          </details>
+          <details>
+            <summary>Can you fix a React Native app that someone else built?</summary>
+            <p>
+              Yes. Most of my troubleshooting work is on existing apps. I start with a diagnosis: steps
+              to reproduce the problem, the cause and a proposed fix. When the scope is unclear,
+              diagnosis and implementation are separate pieces of work.
+            </p>
+          </details>
+          <details>
+            <summary>Do you work with clients outside Pakistan?</summary>
+            <p>
+              Yes. I work remotely with founders, agencies and small businesses, and I am available for
+              remote projects and USD-paid remote roles. I am in Pakistan Standard Time (UTC+5).
+            </p>
+          </details>
+          <details>
+            <summary>How do you price a project?</summary>
+            <p>
+              I scope each project after a short conversation about the problem, your stack and your
+              deadline. I do not publish fixed prices because the work varies.
+            </p>
+          </details>
+          <details>
+            <summary>Which technologies do you work with?</summary>
+            <p>
+              React Native, React, Next.js, Node.js, Express, Firebase, PostgreSQL, MongoDB, Supabase
+              and TypeScript, plus Bunny.net and Cloudinary for media.
+            </p>
+          </details>
+          <details>
+            <summary>How can I contact Zunair Bin Zubair?</summary>
+            <p>
+              Email <a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa@gmail.com</a>, or call or
+              message on WhatsApp at <a href="tel:+923324543705">+92 332 4543705</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
         <div class="container">
           <span class="label">Contact</span>
           <h2 id="contact-title">Tell me what you are working on</h2>
-          <p class="section-intro">Email is the best way to reach me.</p>
+          <p class="section-intro">Email, call or message me on WhatsApp.</p>
 
-          <p class="contact-email"><a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa@gmail.com</a></p>
+          <div class="contact-methods">
+            <div class="method">
+              <span class="icon-badge badge-indigo">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              </span>
+              <div>
+                <small>Email</small>
+                <a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa<wbr />@gmail.com</a>
+              </div>
+            </div>
+            <div class="method">
+              <span class="icon-badge badge-teal">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+              </span>
+              <div>
+                <small>Phone</small>
+                <a href="tel:+923324543705">+92 332 4543705</a>
+              </div>
+            </div>
+            <div class="method">
+              <span class="icon-badge badge-green">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8z" /><path d="M8.9 7.4c-.2-.45-.4-.46-.6-.47h-.5a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.24c0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.18-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.84-2z" /></svg>
+              </span>
+              <div>
+                <small>WhatsApp</small>
+                <a href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">Message on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
           <div class="copy-row">
             <button class="btn btn-ghost btn-small" type="button" data-copy="zunairkhawajaa@gmail.com" hidden>Copy email address</button>
             <span class="copy-status" role="status"></span>
@@ -573,28 +846,44 @@
 
           <div class="grid-2">
             <div class="card">
+              <span class="icon-badge badge-indigo">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5" /></svg>
+              </span>
               <h3>Discuss a project</h3>
               <p class="muted">Include the problem, your current stack and your deadline.</p>
-              <a
-                class="btn btn-primary card-link"
-                href="mailto:zunairkhawajaa@gmail.com?subject=Project%20inquiry&amp;body=Problem%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
-                >Discuss a project</a
-              >
+              <div class="actions">
+                <a
+                  class="btn btn-primary"
+                  href="mailto:zunairkhawajaa@gmail.com?subject=Project%20inquiry&amp;body=Problem%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
+                  >Discuss a project</a
+                >
+                <a
+                  class="btn btn-whatsapp"
+                  href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20have%20a%20project%20to%20discuss.%20Problem%3A%20%20Stack%3A%20%20Deadline%3A%20"
+                  >WhatsApp</a
+                >
+              </div>
             </div>
             <div class="card">
+              <span class="icon-badge badge-amber">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg>
+              </span>
               <h3>Send a remote role</h3>
               <p class="muted">Include the role, working hours and the USD compensation range.</p>
-              <a
-                class="btn btn-ghost card-link"
-                href="mailto:zunairkhawajaa@gmail.com?subject=Remote%20role&amp;body=Role%3A%0D%0A%0D%0AWorking%20hours%20and%20time%20zone%3A%0D%0A%0D%0AUSD%20compensation%20range%3A%0D%0A"
-                >Send a remote role</a
-              >
+              <div class="actions">
+                <a
+                  class="btn btn-ghost"
+                  href="mailto:zunairkhawajaa@gmail.com?subject=Remote%20role&amp;body=Role%3A%0D%0A%0D%0AWorking%20hours%20and%20time%20zone%3A%0D%0A%0D%0AUSD%20compensation%20range%3A%0D%0A"
+                  >Send a remote role</a
+                >
+              </div>
             </div>
           </div>
 
           <ul class="profiles">
             <li><a href="https://github.com/khzunair" rel="me">GitHub: khzunair</a></li>
             <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/" rel="me">LinkedIn: Zunair Bin Zubair</a></li>
+            <li><a href="https://dawnprowear.com/">Dawn Prowear: custom team uniforms</a></li>
           </ul>
         </div>
       </section>
@@ -602,14 +891,30 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© 2026 Zunair Bin Zubair. Built with plain HTML, late nights and strong chai.</p>
+        <div>
+          <p>© 2026 Zunair Bin Zubair · React Native &amp; Full-Stack Engineer</p>
+          <p>
+            <a href="tel:+923324543705">+92 332 4543705</a> ·
+            <a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa<wbr />@gmail.com</a>
+          </p>
+          <p>Founder of <a href="https://dawnprowear.com/">Dawn Prowear</a>, custom team uniforms made in Sialkot.</p>
+        </div>
         <ul class="footer-links">
           <li><a href="https://github.com/khzunair">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
-          <li><a href="mailto:zunairkhawajaa@gmail.com">Email</a></li>
+          <li><a href="https://dawnprowear.com/">Dawn Prowear</a></li>
         </ul>
       </div>
     </footer>
+
+    <a
+      class="wa-float"
+      href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+      aria-label="Chat with Zunair on WhatsApp"
+    >
+      <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8z" /><path d="M8.9 7.4c-.2-.45-.4-.46-.6-.47h-.5a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.24c0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.18-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.84-2z" /></svg>
+      <span>WhatsApp</span>
+    </a>
 
     <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
       <div class="demo-head">

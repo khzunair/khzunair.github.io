@@ -1,0 +1,26 @@
+# Zunair Bin Zubair
+
+> Pakistan-based React Native and full-stack engineer. I troubleshoot and maintain React Native apps, connect React or Next.js front ends to Node.js, Firebase or PostgreSQL, and build simple CRM tools for tracking inquiries, quotes and follow-ups. I work independently and remotely, and I am available for remote projects and USD-paid roles.
+
+- Location: Pakistan (UTC+5), remote only
+- Email: zunairkhawajaa@gmail.com
+- Phone and WhatsApp: +92 332 4543705
+- GitHub: https://github.com/khzunair
+- LinkedIn: https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/
+- Founder of Dawn Prowear, custom team uniforms: https://dawnprowear.com/
+
+## Services
+
+- React Native troubleshooting and maintenance: diagnosis and fixes for deep links, sign-in failures and push notifications that open the wrong screen. Diagnosis and implementation can be separate pieces of work when scope is unclear.
+- Full-stack product development: new features, third-party integrations and improvements inside an existing React, Next.js and Node.js codebase.
+- CRM and business automation: collecting inquiry details, assigning an owner and tracking the next follow-up.
+
+## Case studies
+
+- [Tameer.ai construction marketplace](https://khzunair.github.io/work/tameer-ai/): React Native app, sign-in, deep links, Firebase push notifications, Next.js web platform and operations CRM.
+- [Dawn Prowear quote workflow](https://khzunair.github.io/work/dawn-prowear/): quote requests and browser-based order planning tools for a custom sportswear business.
+- [MedEdPort video platform](https://khzunair.github.io/work/mededport/): sign-up verification with screening, video upload and streaming APIs, and engagement features.
+
+## Portfolio
+
+- [Homepage](https://khzunair.github.io/): services, case studies, experience, skills, FAQ and contact details.
