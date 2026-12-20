@@ -1,6 +1,6 @@
 # Zunair Bin Zubair
 
-> Pakistan-based React Native and full-stack engineer. I troubleshoot and maintain React Native apps, connect React or Next.js front ends to Node.js, Firebase or PostgreSQL, and build simple CRM tools for tracking inquiries, quotes and follow-ups. I work independently and remotely, and I am available for remote projects and USD-paid roles.
+> Pakistan-based React Native and full-stack engineer. I develop, upgrade and orchestrate the systems a business runs on: mobile and web apps, workflow automation and practical AI. I have worked across construction tech, export business, agritech, computer vision and AI. I troubleshoot and maintain React Native apps, connect React or Next.js front ends to Node.js, Firebase or PostgreSQL, and build simple CRM tools for tracking inquiries, quotes and follow-ups. I work independently and remotely, and I am available for remote projects and USD-paid roles.
 
 - Location: Pakistan (UTC+5), remote only
 - Email: zunairkhawajaa@gmail.com

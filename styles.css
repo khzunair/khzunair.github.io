@@ -505,6 +505,127 @@ li {
   flex-shrink: 0;
 }
 
+.industries {
+  margin: 0 0 1.5rem;
+}
+
+.industries-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 0.6rem;
+}
+
+.industry-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.industry-list li {
+  margin: 0;
+}
+
+.industry-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.industry-list a:hover {
+  border-color: currentColor;
+}
+
+.industry-list .icon {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.chip-teal {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.chip-amber {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+
+.chip-indigo {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.chip-rose {
+  background: var(--rose-soft);
+  color: #b4234a;
+}
+
+.chip-green {
+  background: #e4f6ec;
+  color: #0b7a3b;
+}
+
+.chip-slate {
+  background: #eceaf3;
+  color: #3b3852;
+}
+
+.chip-teal:hover {
+  color: var(--teal);
+}
+
+.chip-amber:hover {
+  color: var(--amber-ink);
+}
+
+.chip-indigo:hover {
+  color: var(--primary);
+}
+
+.chip-rose:hover {
+  color: #b4234a;
+}
+
+.chip-green:hover {
+  color: #0b7a3b;
+}
+
+.chip-slate:hover {
+  color: #3b3852;
+}
+
+.proof .tech-title {
+  margin: 1.4rem 0 0.75rem;
+}
+
+.tech-strip {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px !important;
+}
+
+.tech-strip li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
 .proof {
   background: var(--surface);
   border: 1px solid var(--border);
