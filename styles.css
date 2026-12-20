@@ -701,6 +701,10 @@ li {
   background: var(--teal-soft);
 }
 
+.tile-green {
+  background: #e3f4f1;
+}
+
 .tile-amber {
   background: var(--amber-soft);
 }
@@ -857,6 +861,10 @@ li {
 
 .case-media.media-teal {
   background: linear-gradient(135deg, var(--teal-soft), #f4fafd);
+}
+
+.case-media.media-green {
+  background: linear-gradient(135deg, #e3f4f1, #f6fbfa);
 }
 
 .case-media.media-amber {

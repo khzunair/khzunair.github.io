@@ -17,6 +17,7 @@
 
 ## Case studies
 
+- [Hostel Buddy roommates and hostels](https://khzunair.github.io/work/hostel-buddy/): a free platform I founded and built for Pakistan, matching roommates on budget, area and habits, with checked hostel listings, in-platform messaging and an admin review queue. Live site: https://hostel-buddy.zunairkwj.workers.dev/
 - [Tameer.ai construction marketplace](https://khzunair.github.io/work/tameer-ai/): React Native app, sign-in, deep links, Firebase push notifications, Next.js web platform and operations CRM.
 - [Dawn Prowear quote workflow](https://khzunair.github.io/work/dawn-prowear/): quote requests and browser-based order planning tools for a custom sportswear business.
 - [MedEdPort video platform](https://khzunair.github.io/work/mededport/): sign-up verification with screening, video upload and streaming APIs, and engagement features.

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hostel Buddy: Roommate Matching and Hostel Listings for Pakistan | Zunair Bin Zubair</title>
+    <meta
+      name="description"
+      content="How I designed and built Hostel Buddy, a free platform for finding compatible roommates and checked hostel listings in Pakistan, on Next.js, PostgreSQL and Cloudflare Workers."
+    />
+    <link rel="canonical" href="https://khzunair.github.io/work/hostel-buddy/" />
+    <meta name="theme-color" content="#fbfaf7" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zunair Bin Zubair" />
+    <meta property="og:url" content="https://khzunair.github.io/work/hostel-buddy/" />
+    <meta property="og:title" content="Hostel Buddy: roommate matching and hostel listings for Pakistan" />
+    <meta
+      property="og:description"
+      content="A free platform I designed and built: compatible roommates, checked hostel listings and safer contact."
+    />
+    <meta property="og:image" content="https://khzunair.github.io/assets/img/hostel-buddy-home.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="750" />
+    <meta property="og:image:alt" content="Hostel Buddy homepage: Find a roommate you can actually live with" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hostel Buddy: roommate matching and hostel listings for Pakistan" />
+    <meta
+      name="twitter:description"
+      content="A free platform I designed and built: compatible roommates, checked hostel listings and safer contact."
+    />
+    <meta name="twitter:image" content="https://khzunair.github.io/assets/img/hostel-buddy-home.webp" />
+    <meta name="twitter:image:alt" content="Hostel Buddy homepage: Find a roommate you can actually live with" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Zunair Bin Zubair", "item": "https://khzunair.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Hostel Buddy case study", "item": "https://khzunair.github.io/work/hostel-buddy/" }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Hostel Buddy",
+            "url": "https://hostel-buddy.zunairkwj.workers.dev/",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web",
+            "description": "A free website for finding compatible roommates and checked hostel listings in Pakistan.",
+            "areaServed": { "@type": "Country", "name": "Pakistan" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
+            "creator": { "@id": "https://khzunair.github.io/#person" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span>&lt;</span>zunair<span> /&gt;</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary nav-cta" href="/#contact">Discuss a project</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="article">
+      <div class="container narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Portfolio</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><span aria-current="page">Hostel Buddy</span></li>
+          </ol>
+        </nav>
+
+        <div class="article-head">
+          <a href="https://hostel-buddy.zunairkwj.workers.dev/"><img src="/assets/img/brands/hostel-buddy-logo.svg" alt="Hostel Buddy" width="968" height="172" style="width: 200px; height: auto" /></a>
+        </div>
+        <span class="label">Case study · Founder project</span>
+        <h1>Hostel Buddy: roommates and hostels for Pakistan</h1>
+        <p class="lede">
+          Hostel Buddy is a free website for students and young professionals in Pakistan who need a
+          place to live and someone to share it with. I came up with the idea, then designed and
+          built it on my own.
+        </p>
+        <div class="summary">
+          <p><strong>In short:</strong> Hostel Buddy matches roommates on budget, area and daily habits, and lets hostel owners list rooms, prices and photos for free. I built it with Next.js, PostgreSQL and Cloudflare Workers, including messaging, a listing review queue and an admin side. It is live and early: real users and listings are still to come.</p>
+        </div>
+
+        <dl class="fact-box">
+          <div>
+            <dt>My role</dt>
+            <dd>Founder, product, design and full-stack development</dd>
+          </div>
+          <div>
+            <dt>Cities</dt>
+            <dd>Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Next.js, React, TypeScript, PostgreSQL (Supabase), Zod, TanStack Query, Cloudflare Workers</dd>
+          </div>
+          <div>
+            <dt>Inspect</dt>
+            <dd><a href="https://hostel-buddy.zunairkwj.workers.dev/">the live site</a></dd>
+          </div>
+        </dl>
+
+        <figure>
+          <img
+            src="/assets/img/hostel-buddy-home.webp"
+            alt="Hostel Buddy homepage with the heading Find a roommate you can actually live with, Get started and Browse buttons, and a house illustration"
+            width="1200"
+            height="750"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>The Hostel Buddy homepage.</figcaption>
+        </figure>
+
+        <h2>The problem</h2>
+        <p>
+          In Pakistan, people mostly find roommates and hostels through Facebook groups, WhatsApp
+          forwards and word of mouth. Posts get buried, go out of date, can't be filtered and are
+          sometimes fake. You rarely know whether a stranger is a good fit until you have moved in,
+          and small hostel owners have no cheap place to be found beyond a signboard and a few
+          contacts.
+        </p>
+
+        <h2>What I built</h2>
+        <ul>
+          <li>
+            <strong>Roommate matching:</strong> people post a room they have or a room they need, then
+            filter by budget, area and the habits that decide whether sharing works, such as sleep
+            time, smoking, food and study or work hours. Each result shows how well their habits line
+            up.
+          </li>
+          <li>
+            <strong>Requests and messaging:</strong> people send requests and message each other
+            inside the platform, and can review each other after moving in.
+          </li>
+          <li>
+            <strong>Hostel listings:</strong> owners list a hostel for free with its city, address,
+            phone and WhatsApp, rooms and prices and up to 20 photos, then edit it and follow its
+            review status. Public hostel pages have call and WhatsApp buttons.
+          </li>
+          <li>
+            <strong>Admin:</strong> the team approves or rejects hostels with a reason, handles
+            reports, verifies people and manages content.
+          </li>
+          <li>
+            <strong>Search-friendly content:</strong> an FAQ, a safety page and guides written to be
+            found by search engines and AI assistants.
+          </li>
+        </ul>
+
+        <h2>One decision: phone numbers stay hidden until both people agree</h2>
+        <p>
+          Roommate posts on social media usually start with a phone number, so anyone who reads the
+          post can call or message the person who wrote it. In Hostel Buddy, people talk inside the
+          platform first, and phone numbers in messages stay hidden until both sides agree to share
+          them.
+        </p>
+        <p>
+          <strong>The trade-off:</strong> it adds a step before two people can call each other, and
+          the platform has to carry the messaging. In return, people can post without exposing their
+          number to everyone who reads the listing. Hostel listings are the exception: an owner wants
+          to be called, so their number is shown on purpose.
+        </p>
+
+        <h2>Where it stands</h2>
+        <p>
+          The site is live on a temporary address and free to use. A credit system for paid actions
+          is built, but every price is set to zero while the site gathers its first real people and
+          hostels. Some sample roommate posts are on the site, clearly labelled as demo content.
+          Booking, hostel reviews and online payments were left out of the first version on
+          purpose.
+        </p>
+
+        <h2>What you can inspect</h2>
+        <p>
+          Open <a href="https://hostel-buddy.zunairkwj.workers.dev/">Hostel Buddy</a> to browse it
+          without an account, or create a profile to try posting and messaging.
+        </p>
+
+        <div class="cta-box">
+          <h2>Building a marketplace or listing platform?</h2>
+          <p class="muted">Tell me what you are building, your current stack and your deadline.</p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="mailto:zunairkhawajaa@gmail.com?subject=Project%20inquiry&amp;body=Problem%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
+              >Discuss a project</a
+            >
+            <a class="btn btn-ghost" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20read%20your%20case%20study%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp +92 332 4543705</a>
+            <a class="btn btn-ghost" href="/#work">Back to case studies</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p>© 2026 Zunair Bin Zubair · React Native &amp; Full-Stack Engineer</p>
+          <p><a href="tel:+923324543705">+92 332 4543705</a> · <a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa@gmail.com</a></p>
+          <p>Founder of <a href="https://dawnprowear.com/">Dawn Prowear</a>, custom team uniforms made in Sialkot.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/">Portfolio</a></li>
+          <li><a href="https://github.com/khzunair">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
+          <li><a href="https://hostel-buddy.zunairkwj.workers.dev/">Hostel Buddy</a></li>
+        </ul>
+      </div>
+    </footer>
+    <a class="wa-float" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." aria-label="Chat with Zunair on WhatsApp">
+      <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8z" /><path d="M8.9 7.4c-.2-.45-.4-.46-.6-.47h-.5a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.24c0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.18-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.84-2z" /></svg>
+      <span>WhatsApp</span>
+    </a>
+  </body>
+</html>
