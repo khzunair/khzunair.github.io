@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building a React Native Marketplace for Tameer.ai | Zunair Bin Zubair</title>
+    <meta
+      name="description"
+      content="How I built the Tameer.ai React Native app and worked on sign-in, deep links, Firebase push notifications, the web platform and an operations CRM."
+    />
+    <link rel="canonical" href="https://khzunair.github.io/work/tameer-ai/" />
+    <meta name="theme-color" content="#06060b" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zunair Bin Zubair" />
+    <meta property="og:url" content="https://khzunair.github.io/work/tameer-ai/" />
+    <meta property="og:title" content="Building a React Native Marketplace for Tameer.ai" />
+    <meta
+      property="og:description"
+      content="My engineering work on a construction marketplace: React Native app, deep links, Firebase notifications, web platform and CRM."
+    />
+    <meta property="og:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Building a React Native Marketplace for Tameer.ai" />
+    <meta
+      name="twitter:description"
+      content="My engineering work on a construction marketplace: React Native app, deep links, Firebase notifications, web platform and CRM."
+    />
+    <meta name="twitter:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Zunair Bin Zubair", "item": "https://khzunair.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Tameer.ai case study", "item": "https://khzunair.github.io/work/tameer-ai/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span>&lt;</span>zunair<span> /&gt;</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="article">
+      <div class="container narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Portfolio</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><span aria-current="page">Tameer.ai</span></li>
+          </ol>
+        </nav>
+
+        <span class="label">Case study · Employment</span>
+        <h1>Building the Tameer.ai mobile marketplace</h1>
+        <p class="lede">
+          Tameer.ai is a construction marketplace in Pakistan that connects buyers with professionals
+          and suppliers. I worked on it as a core developer and the lead mobile developer at Wonder
+          Craftz, the company behind it.
+        </p>
+
+        <dl class="fact-box">
+          <div>
+            <dt>My role</dt>
+            <dd>Core developer and lead mobile developer (employee)</dd>
+          </div>
+          <div>
+            <dt>Platforms</dt>
+            <dd>React Native app, Next.js web platform, operations CRM, Node.js backend</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>React Native, Redux, Firebase, Next.js, Node.js, Express, PostgreSQL, Bunny.net</dd>
+          </div>
+          <div>
+            <dt>Inspect</dt>
+            <dd>
+              <a href="https://tameer.ai/">tameer.ai</a>,
+              <a href="https://youtu.be/4qYKpLCsPv0">demo video</a>
+            </dd>
+          </div>
+        </dl>
+
+        <h2>The problem</h2>
+        <p>
+          Tameer.ai brings construction buyers, professionals and suppliers into one marketplace, and
+          much of that activity happens on a phone. The app had to make it easy to sign in, browse listings and profiles, and come back
+          to the right place from a shared link or a notification. Behind it, the operations team
+          needed a way to see new users and leads and follow up on them.
+        </p>
+
+        <h2>What I did, and what the team did</h2>
+        <p>Tameer.ai was a team effort across engineering, sales, marketing and leadership. My part:</p>
+        <ul>
+          <li>Built the React Native app from the start and led a mobile team of two to three developers.</li>
+          <li>Worked on authentication and the sign-in flow.</li>
+          <li>Set up deep links so a shared listing or profile opens the matching screen in the app.</li>
+          <li>
+            Implemented Firebase push notifications and the routing that decides which screen a
+            notification opens.
+          </li>
+          <li>Added cursor-based pagination and lazy loading so long listing feeds stay responsive.</li>
+          <li>
+            Contributed to the Next.js and Express web platform and to the operations CRM, built with
+            React and Ant Design, which covered user management, lead assignment and subscriptions.
+          </li>
+          <li>Worked on Node.js cloud functions and on media delivery through the Bunny.net CDN.</li>
+          <li>Led pull-request reviews and joined client meetings to keep delivery aligned with business needs.</li>
+        </ul>
+        <p>
+          Growth in users and listings came from the whole team’s work, including sales and marketing,
+          so I don’t present it as my result.
+        </p>
+
+        <h2>One decision: moving from Firestore toward Node.js and PostgreSQL</h2>
+        <p>
+          The first version kept most of its data in Firestore, which let the team ship quickly with
+          little backend code. As the marketplace grew, more features depended on relational queries,
+          such as filtering listings and reporting on leads in the CRM. We began moving that data
+          behind a Node.js API backed by PostgreSQL.
+        </p>
+        <p>
+          <strong>The trade-off:</strong> a server and database to run, schema migrations, and a period
+          where some screens read from Firestore and others from the new API. In return, queries,
+          permissions and business rules sit in one place instead of being repeated in the mobile app,
+          the web platform and the CRM.
+        </p>
+
+        <h2>What shipped</h2>
+        <ul>
+          <li>
+            The Tameer.ai mobile app, available on the
+            <a href="https://apps.apple.com/pk/app/tameer-ai/id6762259812">App Store</a> and
+            <a href="https://play.google.com/store/apps/details?id=com.tameerai.mobile">Google Play</a>.
+          </li>
+          <li>The web platform at <a href="https://tameer.ai/">tameer.ai</a>.</li>
+          <li>An internal operations CRM. It is private, so I don’t show it here.</li>
+        </ul>
+
+        <h2>What you can inspect</h2>
+        <p>
+          You can use the live website, install the app from either store, or watch the
+          <a href="https://youtu.be/4qYKpLCsPv0">Introduction to Tameer.ai video on YouTube</a>. The
+          product has continued to change since my time there, so the current version may differ from
+          what I worked on.
+        </p>
+
+        <div class="cta-box">
+          <h2>Have a React Native app with similar problems?</h2>
+          <p class="muted">
+            Broken deep links, sign-in issues or notifications that open the wrong screen are the kind
+            of problems I diagnose. Send me the symptoms, your stack and your deadline.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="mailto:zunairkhawajaa@gmail.com?subject=React%20Native%20issue&amp;body=What%20is%20happening%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
+              >Discuss a project</a
+            >
+            <a class="btn btn-ghost" href="/#work">Back to case studies</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Zunair Bin Zubair</p>
+        <ul class="footer-links">
+          <li><a href="/">Portfolio</a></li>
+          <li><a href="https://github.com/khzunair">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
+          <li><a href="mailto:zunairkhawajaa@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

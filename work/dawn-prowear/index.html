@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Custom Apparel Quote Workflow at Dawn Prowear | Zunair Bin Zubair</title>
+    <meta
+      name="description"
+      content="How I built the quote request flow for Dawn Prowear, my custom sportswear business: from choosing apparel to sending quantity, artwork and a deadline."
+    />
+    <link rel="canonical" href="https://khzunair.github.io/work/dawn-prowear/" />
+    <meta name="theme-color" content="#06060b" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zunair Bin Zubair" />
+    <meta property="og:url" content="https://khzunair.github.io/work/dawn-prowear/" />
+    <meta property="og:title" content="Custom Apparel Quote Workflow at Dawn Prowear" />
+    <meta
+      property="og:description"
+      content="The buyer’s path from choosing apparel to a quote request, and the inquiry tracking behind it."
+    />
+    <meta property="og:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Custom Apparel Quote Workflow at Dawn Prowear" />
+    <meta
+      name="twitter:description"
+      content="The buyer’s path from choosing apparel to a quote request, and the inquiry tracking behind it."
+    />
+    <meta name="twitter:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Zunair Bin Zubair", "item": "https://khzunair.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Dawn Prowear case study", "item": "https://khzunair.github.io/work/dawn-prowear/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span>&lt;</span>zunair<span> /&gt;</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="article">
+      <div class="container narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Portfolio</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><span aria-current="page">Dawn Prowear</span></li>
+          </ol>
+        </nav>
+
+        <span class="label">Case study · Founder project</span>
+        <h1>A quote workflow for custom team apparel</h1>
+        <p class="lede">
+          Dawn Prowear is my own custom sportswear business. I work with manufacturing partners in
+          Sialkot, and I built the website that takes buyers from choosing apparel to a quote
+          request.
+        </p>
+
+        <dl class="fact-box">
+          <div>
+            <dt>My role</dt>
+            <dd>Founder; I designed and built the website</dd>
+          </div>
+          <div>
+            <dt>Buyers</dt>
+            <dd>Teams, clubs, coaches and resellers ordering custom uniforms</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Quote requests, order planning tools, inquiry follow-up</dd>
+          </div>
+          <div>
+            <dt>Inspect</dt>
+            <dd>
+              <a href="https://dawnprowear.com/">dawnprowear.com</a>,
+              <a href="https://dawnprowear.com/quote">quote form</a>,
+              <a href="https://dawnprowear.com/tools">tools</a>
+            </dd>
+          </div>
+        </dl>
+
+        <h2>The buyer’s problem</h2>
+        <p>
+          A team manager wants new uniforms, but the price depends on several details: the sport, the
+          items, how many pieces, the colours, the artwork and when they need them. If a first message
+          only says “how much for jerseys?”, the reply is a list of questions, and days pass before
+          anyone sees a number.
+        </p>
+
+        <h2>Why it matters to the person handling inquiries</h2>
+        <p>
+          That person is me. Every request needs the same details before it can be quoted, and the
+          inquiries that stall are usually the ones waiting on something: artwork, a size list or a
+          confirmed deadline. Collecting those details up front, in a consistent shape, is what makes
+          follow-up manageable.
+        </p>
+
+        <h2>What exists today</h2>
+        <p>These parts are live on the public site:</p>
+        <ul>
+          <li>
+            <strong>A three-step quote request</strong>: the order (sport, items, quantity with a
+            12-piece minimum, team colours, an optional deadline and an optional paid sample), the
+            buyer’s details, and their design.
+          </li>
+          <li>
+            <strong>Planning tools that run in the browser</strong>: a kit designer, a roster and
+            size list, a size finder, an order quantity calculator, jersey number fonts and a team
+            name generator.
+          </li>
+          <li>
+            <strong>A WhatsApp option</strong> for buyers who would rather send their logo and details
+            in a chat.
+          </li>
+          <li>A “how it works” page that sets expectations: mockup, quote, optional sample, production, delivery.</li>
+        </ul>
+
+        <h2>One decision: keep the planning tools on the buyer’s device</h2>
+        <p>
+          The tools work entirely in the browser, and nothing is sent until the buyer chooses to
+          request a quote. Buyers don’t need an account to plan an order, and a request arrives with
+          sizes, numbers and a design already worked out.
+        </p>
+        <p>
+          <strong>The trade-off:</strong> I don’t see work that a buyer abandons halfway, so I can’t
+          follow up on a design that was never sent. I accepted that in exchange for less friction
+          and less personal data to look after.
+        </p>
+
+        <h2>Proposed next: inquiry tracking</h2>
+        <div class="callout">
+          <p>
+            <strong>Not built yet.</strong> This is the automation I plan to add next, described so you
+            can see how I approach this kind of work.
+          </p>
+        </div>
+        <ul>
+          <li>Save each quote request with a status: new, waiting for artwork, quoted, sample, in production.</li>
+          <li>Give every request one owner and a next follow-up date.</li>
+          <li>Send a reminder when artwork or a size list is still missing after a set number of days.</li>
+          <li>Attach WhatsApp inquiries to the same record so nothing is tracked in two places.</li>
+        </ul>
+
+        <h2>What you can inspect</h2>
+        <p>
+          Everything described under “What exists today” is public:
+          <a href="https://dawnprowear.com/">the home page</a>,
+          <a href="https://dawnprowear.com/quote">the quote request form</a>,
+          <a href="https://dawnprowear.com/tools">the planning tools</a> and
+          <a href="https://dawnprowear.com/how-it-works">how ordering works</a>. I don’t show customer
+          data or internal screens.
+        </p>
+
+        <div class="cta-box">
+          <h2>Losing track of quotes and follow-ups?</h2>
+          <p class="muted">
+            If your inquiries arrive in several places and stall while you wait on customers, tell me
+            how they come in today and who handles them.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="mailto:zunairkhawajaa@gmail.com?subject=Inquiry%20and%20follow-up%20workflow&amp;body=How%20inquiries%20arrive%20today%3A%0D%0A%0D%0AWho%20handles%20them%3A%0D%0A%0D%0AWhat%20gets%20missed%3A%0D%0A"
+              >Talk about your workflow</a
+            >
+            <a class="btn btn-ghost" href="/#work">Back to case studies</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Zunair Bin Zubair</p>
+        <ul class="footer-links">
+          <li><a href="/">Portfolio</a></li>
+          <li><a href="https://github.com/khzunair">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
+          <li><a href="mailto:zunairkhawajaa@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

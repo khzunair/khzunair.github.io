@@ -2,88 +2,621 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zunair Bin Zubair</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zunair Bin Zubair | React Native &amp; Full-Stack Developer</title>
     <meta
       name="description"
-      content="Product Engineer who builds platforms that scale. React Native, Next.js, Node.js. Built Tameer.ai from 0 to 1000+ users."
+      content="Explore Zunair Bin Zubair’s React Native apps, Node.js backends and custom CRM projects. Available for remote development and troubleshooting."
     />
+    <link rel="canonical" href="https://khzunair.github.io/" />
     <meta name="author" content="Zunair Bin Zubair" />
-    <meta
-      name="keywords"
-      content="Zunair Bin Zubair, Product Engineer, Full Stack Developer, React Native, Next.js, Node.js, Lahore, Pakistan"
-    />
     <meta name="theme-color" content="#06060b" />
-    <meta property="og:title" content="Zunair Bin Zubair — Product Engineer" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Zunair Bin Zubair" />
+    <meta property="og:url" content="https://khzunair.github.io/" />
+    <meta property="og:title" content="Zunair Bin Zubair | React Native &amp; Full-Stack Developer" />
     <meta
       property="og:description"
-      content="I build products that scale. Currently scaling Tameer.ai to 1000+ users."
+      content="I build and fix mobile apps and automate the work behind them. Case studies, services and contact details."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://khzunair.github.io" />
-    <meta
-      property="og:image"
-      content="https://khzunair.github.io/assets/img/zunair-bin-zubair.webp"
-    />
+    <meta property="og:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+    <meta property="profile:first_name" content="Zunair" />
+    <meta property="profile:last_name" content="Bin Zubair" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="twitter:title" content="Zunair Bin Zubair | React Native &amp; Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="I build and fix mobile apps and automate the work behind them. Case studies, services and contact details."
+    />
+    <meta name="twitter:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Tech logos for the skills marquee — loaded non-blocking so it never delays first paint -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": "https://khzunair.github.io/",
+        "url": "https://khzunair.github.io/",
+        "name": "Zunair Bin Zubair | React Native & Full-Stack Developer",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://khzunair.github.io/#person",
+          "name": "Zunair Bin Zubair",
+          "url": "https://khzunair.github.io/",
+          "image": "https://khzunair.github.io/assets/img/zunair-bin-zubair.webp",
+          "jobTitle": "React Native & Full-Stack Engineer",
+          "description": "Pakistan-based React Native and full-stack engineer who troubleshoots mobile apps, builds Node.js APIs and creates tools for managing leads, quotes and follow-ups.",
+          "email": "mailto:zunairkhawajaa@gmail.com",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Gujrat"
+          },
+          "knowsAbout": [
+            "React Native",
+            "React",
+            "Next.js",
+            "Node.js",
+            "Firebase",
+            "PostgreSQL",
+            "CRM workflows"
+          ],
+          "sameAs": [
+            "https://github.com/khzunair",
+            "https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
-    <!-- Content is rendered from data.js by script.js — edit data.js to change anything. -->
-    <div class="cursor-glow" id="cursorGlow"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="nav" id="nav">
-      <div class="nav-inner">
-        <a href="#hero" class="nav-logo" id="navLogo"></a>
-        <div class="nav-links" id="navLinks"></div>
-        <button
-          class="nav-toggle"
-          id="navToggle"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span>&lt;</span>zunair<span> /&gt;</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Case studies</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
       </div>
-    </nav>
+    </header>
 
-    <main id="app"></main>
+    <main id="main">
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div>
+            <p class="identity">
+              <img
+                src="/assets/img/zunair-bin-zubair-168.webp"
+                alt="Portrait of Zunair Bin Zubair"
+                width="56"
+                height="56"
+                fetchpriority="high"
+              />
+              <span><strong>Zunair Bin Zubair</strong> · React Native &amp; Full-Stack Engineer</span>
+            </p>
+            <h1 id="hero-title">I build and fix mobile apps and automate the work behind them.</h1>
+            <p class="lede">
+              I help teams troubleshoot React Native apps, connect APIs and build tools for managing
+              leads, quotes and follow-ups.
+            </p>
+            <p class="availability">Based in Pakistan · Available for remote projects and USD-paid roles</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#contact">Discuss a project</a>
+              <a class="btn btn-ghost" href="#work">View case studies</a>
+            </div>
+          </div>
 
-    <footer class="footer">
-      <div class="container footer-inner" id="footer"></div>
+          <aside class="proof" aria-labelledby="proof-title">
+            <h2 id="proof-title">Recent work</h2>
+            <ul>
+              <li>
+                <a href="/work/tameer-ai/">
+                  <strong>Tameer.ai</strong>
+                  A mobile marketplace, web platform and internal CRM.
+                </a>
+              </li>
+              <li>
+                <a href="/work/dawn-prowear/">
+                  <strong>Dawn Prowear</strong>
+                  My sportswear business and its quote-request workflow.
+                </a>
+              </li>
+              <li>
+                <a href="/work/mededport/">
+                  <strong>MedEdPort</strong>
+                  Sign-up verification and video publishing for medical professionals.
+                </a>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="services" class="section" aria-labelledby="services-title">
+        <div class="container">
+          <span class="label">Services</span>
+          <h2 id="services-title">What I can help with</h2>
+          <p class="section-intro">
+            Most of my work starts with one of these three problems. I work on my own, so the person
+            you talk to is the person doing the work.
+          </p>
+
+          <div class="grid-3">
+            <article class="card service">
+              <h3>React Native troubleshooting and maintenance</h3>
+              <dl>
+                <dt>The problem</dt>
+                <dd>
+                  A deep link opens the home screen instead of the right page, users get logged out,
+                  or a push notification opens the wrong screen.
+                </dd>
+                <dt>What I deliver</dt>
+                <dd>
+                  A focused diagnosis: steps to reproduce the bug, what is causing it and a proposed
+                  fix. When the scope is unclear, I keep diagnosis and implementation as separate
+                  pieces of work so you can decide on the fix once you know what it involves.
+                </dd>
+                <dt>Example</dt>
+                <dd>
+                  On <a href="/work/tameer-ai/">Tameer.ai</a> I worked on sign-in, deep links and
+                  Firebase push notifications in a production React Native app.
+                </dd>
+              </dl>
+              <a
+                class="card-link"
+                href="mailto:zunairkhawajaa@gmail.com?subject=React%20Native%20issue&amp;body=What%20is%20happening%3A%0D%0A%0D%0AHow%20to%20reproduce%20it%3A%0D%0A%0D%0AReact%20Native%20version%20and%20platforms%3A%0D%0A"
+                >Describe your React Native issue</a
+              >
+            </article>
+
+            <article class="card service">
+              <h3>Full-stack product development</h3>
+              <dl>
+                <dt>The problem</dt>
+                <dd>
+                  You need a new feature, a third-party integration or improvements to an
+                  application that already has users.
+                </dd>
+                <dt>What I deliver</dt>
+                <dd>
+                  React or Next.js interfaces connected to Node.js APIs, Firebase or PostgreSQL,
+                  built inside your existing codebase rather than starting over.
+                </dd>
+                <dt>Example</dt>
+                <dd>
+                  For <a href="/work/mededport/">MedEdPort</a> I built sign-up with email
+                  verification and Google sign-in, plus Express APIs for video upload and streaming.
+                </dd>
+              </dl>
+              <a
+                class="card-link"
+                href="mailto:zunairkhawajaa@gmail.com?subject=Feature%20or%20integration&amp;body=What%20you%20want%20to%20build%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
+                >Discuss a feature or integration</a
+              >
+            </article>
+
+            <article class="card service">
+              <h3>CRM and business automation</h3>
+              <dl>
+                <dt>The problem</dt>
+                <dd>
+                  Inquiries arrive by email, WhatsApp and web forms, and nobody is sure who owns each
+                  one or when to follow up.
+                </dd>
+                <dt>What I deliver</dt>
+                <dd>
+                  A simple system that collects the inquiry details, assigns an owner and tracks the
+                  next follow-up, built around how your team already works.
+                </dd>
+                <dt>Example</dt>
+                <dd>
+                  <span class="tag-note">Illustrative</span> An apparel shop gets a request for 40 team
+                  jerseys but cannot quote until the customer sends artwork. The inquiry is saved with
+                  quantity and deadline, assigned to one person and marked “waiting for artwork” with a
+                  reminder date, so it does not go quiet.
+                </dd>
+              </dl>
+              <a
+                class="card-link"
+                href="mailto:zunairkhawajaa@gmail.com?subject=Inquiry%20and%20follow-up%20workflow&amp;body=How%20inquiries%20arrive%20today%3A%0D%0A%0D%0AWho%20handles%20them%3A%0D%0A%0D%0AWhat%20gets%20missed%3A%0D%0A"
+                >Talk about your inquiry workflow</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="section" aria-labelledby="work-title">
+        <div class="container">
+          <span class="label">Case studies</span>
+          <h2 id="work-title">Featured work</h2>
+          <p class="section-intro">
+            Each case study covers the problem, my part in it, one engineering decision and what you
+            can check for yourself.
+          </p>
+
+          <div class="grid-3">
+            <article class="card case">
+              <div class="case-body">
+                <p class="meta">Employment · Mobile, web and CRM</p>
+                <h3><a href="/work/tameer-ai/">Tameer.ai construction marketplace</a></h3>
+                <p class="muted">
+                  I built the React Native app and worked on sign-in, deep links, Firebase
+                  notifications, the web platform and the operations CRM, as the backend moved from
+                  Firestore toward Node.js and PostgreSQL.
+                </p>
+                <ul class="tags">
+                  <li>React Native</li>
+                  <li>Firebase</li>
+                  <li>Next.js</li>
+                  <li>Node.js</li>
+                </ul>
+                <a class="card-link" href="/work/tameer-ai/">Read the Tameer.ai case study</a>
+              </div>
+            </article>
+
+            <article class="card case">
+              <div class="case-body">
+                <p class="meta">Founder project · Quote workflow</p>
+                <h3><a href="/work/dawn-prowear/">Dawn Prowear quote workflow</a></h3>
+                <p class="muted">
+                  My custom sportswear business. The site takes a buyer from choosing apparel to
+                  sending quantity, artwork and a deadline, so a quote can be prepared without a long
+                  back-and-forth.
+                </p>
+                <ul class="tags">
+                  <li>Quote requests</li>
+                  <li>Browser tools</li>
+                  <li>Inquiry tracking</li>
+                </ul>
+                <a class="card-link" href="/work/dawn-prowear/">Read the Dawn Prowear case study</a>
+              </div>
+            </article>
+
+            <article class="card case">
+              <div class="case-body">
+                <p class="meta">Remote contract (US) · 2023–2024</p>
+                <h3><a href="/work/mededport/">MedEdPort video platform</a></h3>
+                <p class="muted">
+                  A US-facing education platform for medical professionals. I built sign-up
+                  verification with screening, video upload and streaming APIs, and likes, views and
+                  comments.
+                </p>
+                <ul class="tags">
+                  <li>React</li>
+                  <li>Express</li>
+                  <li>MongoDB</li>
+                  <li>Cloudinary</li>
+                </ul>
+                <a class="card-link" href="/work/mededport/">Read the MedEdPort case study</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="container">
+          <span class="label">Other projects</span>
+          <h2 id="projects-title">Smaller and earlier work</h2>
+
+          <div class="grid-2">
+            <article class="card case project">
+              <img
+                src="/assets/img/planteria.webp"
+                alt="Planteria title slide with the app logo"
+                width="1000"
+                height="563"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="case-body">
+                <p class="meta">Project · 2025</p>
+                <h3>Planteria</h3>
+                <p class="muted">
+                  A React Native app that detects plant diseases from a photo using a CNN model served
+                  by Flask, with a plant marketplace, order tracking, commission management and a
+                  chatbot.
+                </p>
+                <ul class="tags">
+                  <li>React Native</li>
+                  <li>Flask</li>
+                  <li>TensorFlow</li>
+                  <li>Node.js</li>
+                  <li>MongoDB</li>
+                </ul>
+                <p class="project-links">
+                  <a href="https://youtu.be/uYJc3JNPHp4" data-demo="uYJc3JNPHp4" data-title="Planteria app demo">Watch the Planteria app demo</a>
+                  <a href="https://youtu.be/yMqYKmechmA" data-demo="yMqYKmechmA" data-title="Planteria concept video">Watch the concept video</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="card case project">
+              <img
+                src="/assets/img/hireflow.webp"
+                alt="HireFlow landing page with a sample résumé"
+                width="1000"
+                height="490"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="case-body">
+                <p class="meta">Hackathon · 2025</p>
+                <h3>HireFlow</h3>
+                <p class="muted">
+                  Résumé filtering and scoring with retrieval-augmented generation, built by a team of
+                  three in a 24-hour Google Developer hackathon. It parses résumés and ranks them
+                  against a job description.
+                </p>
+                <ul class="tags">
+                  <li>React</li>
+                  <li>Flask</li>
+                  <li>RAG</li>
+                  <li>Gemini</li>
+                  <li>MongoDB</li>
+                </ul>
+                <p class="project-links">
+                  <a href="https://youtu.be/RRopdNR0Mxg" data-demo="RRopdNR0Mxg" data-title="HireFlow demo">Watch the HireFlow demo</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <p class="meta">Project · 2025</p>
+              <h3>Career Navigator</h3>
+              <p class="muted">
+                A web app with AI-generated career roadmaps, skill-gap analysis and a list of tech
+                courses for people choosing a role.
+              </p>
+              <ul class="tags">
+                <li>Next.js</li>
+                <li>TypeScript</li>
+                <li>Supabase</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <p class="meta">Paid freelance · 2023</p>
+              <h3>Contact management system</h3>
+              <p class="muted">
+                My first freelance project: a contact management system for a small business that
+                stores client details and exports PDF and spreadsheet reports.
+              </p>
+              <ul class="tags">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>React</li>
+                <li>MySQL</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <div class="container narrow">
+          <span class="label">Experience</span>
+          <h2 id="experience-title">Where I have worked</h2>
+
+          <ol class="timeline">
+            <li>
+              <h3>Core Developer &amp; Lead Mobile Developer</h3>
+              <p class="meta">Wonder Craftz · Tameer.ai</p>
+              <ul>
+                <li>Built the React Native app from the start and led a mobile team of two to three developers.</li>
+                <li>Worked across the Next.js web platform, the operations CRM and Node.js cloud functions.</li>
+                <li>Led pull-request reviews and joined client meetings to align delivery with business needs.</li>
+                <li>Worked with sales, marketing and leadership on product priorities.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Software Developer</h3>
+              <p class="meta">Imam Organization · Remote · Nov 2024 – Jan 2025</p>
+              <ul>
+                <li>Built a school management system for an Islamic education organisation.</li>
+                <li>Added sign-in for teachers, students, families and admins, with attendance and assignment tracking.</li>
+                <li>Used Cloudinary for media and automated grading and reporting.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Full-Stack Developer</h3>
+              <p class="meta">MedEdPort · Remote (US) · Sep 2023 – Dec 2024</p>
+              <ul>
+                <li>Built sign-up, verification, admin, upload and comment screens with Material UI.</li>
+                <li>Added email verification, Google sign-in and a screening step for medical professionals.</li>
+                <li>Wrote Express REST APIs for video upload and streaming, deployed on Heroku.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Freelance Software Engineer</h3>
+              <p class="meta">Independent · Oct 2022 – Jul 2023</p>
+              <ul>
+                <li>Built MERN-stack web applications for several clients.</li>
+                <li>Implemented JWT authentication and set up CI/CD pipelines.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Education</h3>
+          <p class="muted">BS Computer Science, University of Gujrat, 2021 – 2025</p>
+        </div>
+      </section>
+
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="container">
+          <span class="label">Skills</span>
+          <h2 id="skills-title">Technical skills</h2>
+          <div class="skill-groups">
+            <div>
+              <h3>Mobile &amp; frontend</h3>
+              <p class="muted">React Native, React, Next.js, Redux Toolkit, Tailwind CSS, Material UI, Ant Design</p>
+            </div>
+            <div>
+              <h3>Backend &amp; APIs</h3>
+              <p class="muted">Node.js, Express, REST, GraphQL, Firebase, Flask</p>
+            </div>
+            <div>
+              <h3>Databases</h3>
+              <p class="muted">PostgreSQL, MongoDB, MySQL, Firestore</p>
+            </div>
+            <div>
+              <h3>Languages</h3>
+              <p class="muted">JavaScript, TypeScript, Python, Java</p>
+            </div>
+            <div>
+              <h3>AI</h3>
+              <p class="muted">OpenAI and Gemini APIs, RAG, TensorFlow, scikit-learn</p>
+            </div>
+            <div>
+              <h3>Tools &amp; hosting</h3>
+              <p class="muted">Git, Vercel, Heroku, Bunny.net, Cloudinary, Postman</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="leadership" class="section" aria-labelledby="leadership-title">
+        <div class="container">
+          <span class="label">Leadership</span>
+          <h2 id="leadership-title">Beyond client work</h2>
+          <div class="grid-2">
+            <article class="card">
+              <p class="meta">2024 – 2025</p>
+              <h3>General Secretary, Hayatian Computing Society</h3>
+              <p class="muted">
+                University of Gujrat. Organised academic, technical and social events, including
+                coding contests, seminars, hackathons and final-year project expos.
+              </p>
+            </article>
+            <article class="card">
+              <p class="meta">April 2025</p>
+              <h3>Campus Ambassador, DAIRA’25</h3>
+              <p class="muted">
+                FAST NUCES CFC, Faisalabad. Led the University of Gujrat delegation of more than 50
+                students at a national tech olympiad, handling registration, travel, accommodation and
+                budget.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="container narrow">
+          <span class="label">About</span>
+          <h2 id="about-title">About me</h2>
+          <p>
+            I am a full-stack and React Native engineer based in Pakistan. I work independently with
+            founders, agencies and small businesses, usually on a product that already exists and
+            needs to work better.
+          </p>
+          <p>
+            Much of my recent work was on Tameer.ai, where I built the mobile app and worked across
+            the web platform, CRM and backend. I also run Dawn Prowear, a custom sportswear business
+            that works with manufacturing partners in Sialkot. Handling its inquiries myself is where
+            my interest in quote and follow-up workflows comes from.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Location</dt>
+              <dd>Pakistan</dd>
+            </div>
+            <div>
+              <dt>Works</dt>
+              <dd>Remote, independently</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>React Native, Node.js, CRM workflows</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>BS Computer Science</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="container">
+          <span class="label">Contact</span>
+          <h2 id="contact-title">Tell me what you are working on</h2>
+          <p class="section-intro">Email is the best way to reach me.</p>
+
+          <p class="contact-email"><a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa@gmail.com</a></p>
+          <div class="copy-row">
+            <button class="btn btn-ghost btn-small" type="button" data-copy="zunairkhawajaa@gmail.com" hidden>Copy email address</button>
+            <span class="copy-status" role="status"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Discuss a project</h3>
+              <p class="muted">Include the problem, your current stack and your deadline.</p>
+              <a
+                class="btn btn-primary card-link"
+                href="mailto:zunairkhawajaa@gmail.com?subject=Project%20inquiry&amp;body=Problem%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
+                >Discuss a project</a
+              >
+            </div>
+            <div class="card">
+              <h3>Send a remote role</h3>
+              <p class="muted">Include the role, working hours and the USD compensation range.</p>
+              <a
+                class="btn btn-ghost card-link"
+                href="mailto:zunairkhawajaa@gmail.com?subject=Remote%20role&amp;body=Role%3A%0D%0A%0D%0AWorking%20hours%20and%20time%20zone%3A%0D%0A%0D%0AUSD%20compensation%20range%3A%0D%0A"
+                >Send a remote role</a
+              >
+            </div>
+          </div>
+
+          <ul class="profiles">
+            <li><a href="https://github.com/khzunair" rel="me">GitHub: khzunair</a></li>
+            <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/" rel="me">LinkedIn: Zunair Bin Zubair</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Zunair Bin Zubair. Built with plain HTML, late nights and strong chai.</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/khzunair">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
+          <li><a href="mailto:zunairkhawajaa@gmail.com">Email</a></li>
+        </ul>
+      </div>
     </footer>
 
-    <!-- Video modal (iframe injected only on open — no autoplay players on load) -->
-    <div class="modal" id="videoModal" hidden>
-      <div class="modal-backdrop" data-close></div>
-      <div
-        class="modal-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Project demo"
-      >
-        <button class="modal-close" data-close aria-label="Close demo">
-          &times;
-        </button>
-        <div class="modal-video" id="modalVideo"></div>
+    <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">Project demo</h2>
+        <button class="btn btn-ghost btn-small" type="button" data-close>Close</button>
       </div>
-    </div>
-
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+      <div class="demo-frame"></div>
+    </dialog>
   </body>
 </html>

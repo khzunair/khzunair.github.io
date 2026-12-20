@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verified Video Platform for Medical Education at MedEdPort | Zunair Bin Zubair</title>
+    <meta
+      name="description"
+      content="How I built sign-up verification, video upload and streaming APIs, and engagement features for MedEdPort, a US-facing medical education platform."
+    />
+    <link rel="canonical" href="https://khzunair.github.io/work/mededport/" />
+    <meta name="theme-color" content="#06060b" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zunair Bin Zubair" />
+    <meta property="og:url" content="https://khzunair.github.io/work/mededport/" />
+    <meta property="og:title" content="Verified Video Platform for Medical Education at MedEdPort" />
+    <meta
+      property="og:description"
+      content="Access and verification, video publishing and engagement features for a US-facing medical education platform."
+    />
+    <meta property="og:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Verified Video Platform for Medical Education at MedEdPort" />
+    <meta
+      name="twitter:description"
+      content="Access and verification, video publishing and engagement features for a US-facing medical education platform."
+    />
+    <meta name="twitter:image" content="https://khzunair.github.io/assets/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Zunair Bin Zubair, React Native and full-stack engineer" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Zunair Bin Zubair", "item": "https://khzunair.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "MedEdPort case study", "item": "https://khzunair.github.io/work/mededport/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span>&lt;</span>zunair<span> /&gt;</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="article">
+      <div class="container narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Portfolio</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><span aria-current="page">MedEdPort</span></li>
+          </ol>
+        </nav>
+
+        <span class="label">Case study · Remote contract</span>
+        <h1>Verified access and video publishing for MedEdPort</h1>
+        <p class="lede">
+          MedEdPort is a US-facing education platform where medical professionals share video
+          content. I worked on it remotely as a full-stack developer from September 2023 to
+          December 2024.
+        </p>
+
+        <dl class="fact-box">
+          <div>
+            <dt>My role</dt>
+            <dd>Full-stack developer, remote</dd>
+          </div>
+          <div>
+            <dt>Areas</dt>
+            <dd>Access and verification, publishing, media delivery, engagement</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>React, Material UI, Node.js, Express, MongoDB, Cloudinary, JWT, Heroku</dd>
+          </div>
+          <div>
+            <dt>Inspect</dt>
+            <dd>
+              <a href="https://youtu.be/jPUgrTiLmxM">demo video</a>,
+              <a href="https://www.mededport.com/">mededport.com</a>
+            </dd>
+          </div>
+        </dl>
+
+        <figure>
+          <img
+            src="/assets/img/mededport.webp"
+            alt="MedEdPort sign-in page with email and password fields and a Continue with Google button"
+            width="1000"
+            height="490"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>The MedEdPort sign-in page, captured from the demo video.</figcaption>
+        </figure>
+
+        <h2>The problem</h2>
+        <p>
+          The platform’s videos are meant for medical professionals. Anyone could create an account,
+          so the product needed a way to let real professionals in quickly while keeping everyone else
+          out of the content.
+        </p>
+
+        <h2>What I built</h2>
+        <ul>
+          <li>
+            <strong>Access and verification:</strong> registration with email verification, Google
+            sign-in, JWT-based sessions and a screening step for medical professionals before they
+            reach the content.
+          </li>
+          <li>
+            <strong>Publishing:</strong> upload screens and Express REST APIs for uploading and
+            streaming video, with media stored and delivered through Cloudinary.
+          </li>
+          <li>
+            <strong>Engagement:</strong> likes, unique view counts and comments on each video.
+          </li>
+          <li><strong>Admin:</strong> the admin dashboard interface, built with Material UI.</li>
+          <li><strong>Delivery:</strong> CI/CD and hosting on Heroku.</li>
+        </ul>
+
+        <h2>One decision: screening on top of email verification</h2>
+        <p>
+          Email verification only proves that someone owns an address. Adding a screening step, where
+          a new member’s professional details are reviewed before access is granted, keeps the
+          audience to the people the content is meant for.
+        </p>
+        <p>
+          <strong>The trade-off:</strong> new members wait for the review instead of getting in
+          straight away, and someone has to do the reviewing. Google sign-in and email verification
+          keep the rest of sign-up short, so the wait is the only extra step. This screening is an
+          access check inside the product; it is not a regulatory certification.
+        </p>
+
+        <h2>What shipped</h2>
+        <p>
+          The sign-up and verification flow, the upload and streaming APIs, the engagement features
+          and the admin dashboard were all part of the platform during my contract.
+        </p>
+
+        <h2>What you can inspect</h2>
+        <p>
+          The <a href="https://youtu.be/jPUgrTiLmxM">MedEdPort demo video on YouTube</a> walks through
+          the product as I worked on it. The <a href="https://www.mededport.com/">MedEdPort website</a>
+          is live, but it has changed since my contract ended, so it may not match the demo.
+        </p>
+
+        <div class="cta-box">
+          <h2>Need sign-up, verification or video features in your app?</h2>
+          <p class="muted">Tell me what you are building, your current stack and your deadline.</p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="mailto:zunairkhawajaa@gmail.com?subject=Project%20inquiry&amp;body=Problem%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
+              >Discuss a project</a
+            >
+            <a class="btn btn-ghost" href="/#work">Back to case studies</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Zunair Bin Zubair</p>
+        <ul class="footer-links">
+          <li><a href="/">Portfolio</a></li>
+          <li><a href="https://github.com/khzunair">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
+          <li><a href="mailto:zunairkhawajaa@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
