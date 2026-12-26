@@ -218,7 +218,23 @@ li {
   gap: 16px;
 }
 
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
 .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -780,7 +796,7 @@ li {
 .posts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(32px, 4vw, 56px) clamp(20px, 2.6vw, 36px);
+  gap: clamp(16px, 2vw, 28px);
   margin: 2rem 0;
 }
 
@@ -790,15 +806,23 @@ li {
 
 .post-card {
   position: relative;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.post-card:hover {
+  border-color: #a9aeb9;
+}
+
+.post-card > div {
+  padding: 0 8px 10px;
 }
 
 .post-card .cover {
   margin-bottom: 16px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.post-card:hover .cover {
-  transform: translateY(-6px);
+  border-radius: 14px;
 }
 
 .article .post-card h3,
@@ -1189,44 +1213,82 @@ th {
 }
 
 .site-footer {
-  padding: 28px 0 160px; /* room for the floating buttons */
+  padding: 48px 0 36px;
   background: var(--ink);
   color: #c5c8d0;
   font-size: 0.95rem;
 }
 
-.article + .site-footer {
-  padding-top: 48px;
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr);
+  gap: 32px clamp(20px, 4vw, 56px);
 }
 
-.footer-inner {
+.site-footer p,
+.site-footer li {
+  margin: 0;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.site-footer .footer-name + p {
+  max-width: 20em;
+  margin-top: 12px;
+}
+
+.site-footer .footer-title {
+  margin-bottom: 6px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-footer li a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer .mark {
+  background: #fff;
+  color: var(--ink);
+}
+
+.footer-legal {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 4px 32px;
+  margin-top: 36px;
+  padding: 20px 84px 0 0; /* clear of the floating buttons */
+  border-top: 1px solid #353842;
+  font-size: 0.88rem;
 }
 
-.footer-inner p {
-  margin: 0 0 0.3rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-links li {
-  margin: 0;
-}
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+.article + .site-footer {
+  padding-top: 48px;
 }
 
 /* ─── Case studies, About and 404 ─── */
@@ -1466,6 +1528,37 @@ figcaption {
   color: var(--ink);
 }
 
+/* Project panel inside an article */
+.promo {
+  margin: 3rem 0;
+  overflow: hidden;
+  border: 3px solid var(--ielts);
+  border-radius: var(--radius);
+  background: var(--ielts);
+  color: #fff;
+}
+
+.promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.promo > div {
+  padding: clamp(22px, 4vw, 40px);
+}
+
+.promo h2 {
+  margin-top: 0;
+}
+
+.promo .actions + .actions {
+  margin-top: 12px;
+}
+
 /* ─── Floating WhatsApp and meeting buttons ─── */
 .wa-float {
   position: fixed;
@@ -1591,6 +1684,13 @@ figcaption {
   }
 }
 
+/* Small laptops: the full navigation needs the room, so only the ZBZ mark is shown. */
+@media (min-width: 1081px) and (max-width: 1220px) {
+  .wordmark-name {
+    display: none;
+  }
+}
+
 /* Below desktop the navigation becomes a tab bar within thumb reach. */
 @media (max-width: 1080px) {
   .nav {
@@ -1643,7 +1743,7 @@ figcaption {
   }
 
   .site-footer {
-    padding-bottom: 220px;
+    padding-bottom: 96px;
   }
 }
 
@@ -1675,6 +1775,24 @@ figcaption {
 
   .portrait img {
     margin-top: 5%;
+  }
+
+  .hero .portrait {
+    width: 148px;
+    aspect-ratio: 1;
+  }
+
+  .wordmark-name {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-about,
+  .footer-contact {
+    grid-column: 1 / -1;
   }
 
   .hero h1 {

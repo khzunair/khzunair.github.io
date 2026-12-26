@@ -8,7 +8,7 @@ It refreshes the header, footer and icons on every page, fills the <!-- gallery 
 <!-- posts --> markers, and writes /blog/, /feed.xml and /sitemap.xml. It stops on a broken link.
 To add a post, copy a file in _src/posts/ and change the lines above the first ---.
 """
-import datetime, functools, glob, html, http.server, json, os, re, shutil, sys, tempfile
+import datetime, functools, glob, html, http.server, json, os, re, shutil, sys, tempfile, urllib.parse
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SITE = "https://khzunair.github.io"
@@ -53,7 +53,7 @@ def header(url):
         li += f'\n            <li><a href="{h}"{cur}>{ic(i)}<span>{t}</span></a></li>'
     return f'''<header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="wordmark">Zunair Bin Zubair</a>
+        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span class="mark">ZBZ</span><span class="wordmark-name">Zunair Bin Zubair</span></a>
         <nav class="nav" aria-label="Main">
           <ul class="nav-list">{li}
           </ul>
@@ -64,19 +64,42 @@ def header(url):
 
 
 FOOTER = f'''<footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© 2026 Zunair Bin Zubair. Entrepreneur, software engineer, AI orchestrator and CEO. Downloading, screenshots and screen recording are not permitted.</p>
-        <ul class="footer-links">
-          <li><a href="/work/">{ic("globe")}Live projects</a></li>
-          <li><a href="/blog/">{ic("pen")}Blog</a></li>
-          <li><a href="/tools/">{ic("sparkles")}Tools</a></li>
-          <li><a href="/about/">{ic("user")}About</a></li>
-          <li><a href="https://github.com/khzunair" rel="me">{ic("github")}GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/" rel="me">{ic("linkedin")}LinkedIn</a></li>
-          <li><a href="mailto:zunairkhawajaa@gmail.com">{ic("mail")}zunairkhawajaa@gmail.com</a></li>
-          <li><a href="{WA}">{ic("whatsapp", "icon-fill")}WhatsApp</a></li>
-          <li><a href="tel:+923324543705">{ic("tel")}+92 332 4543705</a></li>
-        </ul>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-name"><span class="mark">ZBZ</span>Zunair Bin Zubair</p>
+            <p>Entrepreneur, software engineer, AI orchestrator and CEO.</p>
+          </div>
+          <nav aria-labelledby="footer-explore">
+            <p class="footer-title" id="footer-explore">Explore</p>
+            <ul>
+              <li><a href="/work/">{ic("globe")}Live projects</a></li>
+              <li><a href="/blog/">{ic("pen")}Blog</a></li>
+              <li><a href="/tools/">{ic("sparkles")}Tools</a></li>
+              <li><a href="/about/">{ic("user")}About</a></li>
+            </ul>
+          </nav>
+          <div>
+            <p class="footer-title">Follow</p>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/" rel="me">{ic("linkedin")}LinkedIn</a></li>
+              <li><a href="https://github.com/khzunair" rel="me">{ic("github")}GitHub</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <p class="footer-title">Contact</p>
+            <ul>
+              <li><a href="{MEET}">{ic("calendar")}Book a meeting</a></li>
+              <li><a href="{WA}">{ic("whatsapp", "icon-fill")}WhatsApp</a></li>
+              <li><a href="mailto:zunairkhawajaa@gmail.com">{ic("mail")}zunairkhawajaa@gmail.com</a></li>
+              <li><a href="tel:+923324543705">{ic("tel")}+92 332 4543705</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>© 2026 Zunair Bin Zubair</p>
+          <p>Downloading, screenshots and screen recording are not permitted.</p>
+        </div>
       </div>
     </footer>'''
 
@@ -275,6 +298,10 @@ def build_post(p):
     link = slug if slug.startswith("/") else f"/work/{slug}/"
     others = [q for q in POSTS if q is not p]
     near = sorted(others, key=lambda q: q["topic"] != p["topic"])[:2]
+    # A post with its own project panel does not need the short note as well.
+    note = "" if 'class="promo"' in p["body"] else f'''<aside class="summary project-note">
+          <p><strong>From my own work: <a href="{link}">{name}</a>.</strong> {line}</p>
+        </aside>'''
     main = f'''<main id="main" class="article post p-{p["colour"]}">
       <div class="container narrow">
         {crumbs(("Home", "/"), ("Blog", "/blog/"), (p["topic"], ""))}
@@ -282,9 +309,7 @@ def build_post(p):
         <p class="post-meta">By <a href="/about/" rel="author">Zunair Bin Zubair</a>{when(p)}<span>{p["mins"]} min read</span></p>
         {cover(p)}
         {p["body"]}
-        <aside class="summary project-note">
-          <p><strong>From my own work: <a href="{link}">{name}</a>.</strong> {line}</p>
-        </aside>
+        {note}
         <h2>{ic("pen")}Read next</h2>
         <div class="posts posts-2">{"".join(map(post_card, near))}
         </div>
@@ -363,6 +388,17 @@ def region(s, name, new):
     return re.sub(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: m[1] + new + "          " + m[2], s, flags=re.S)
 
 
+def whatsapp(url, s):
+    """WhatsApp link with a polite opening message that names the page it was sent from."""
+    if url in ("/", "/404.html"):
+        url, seen = "/", "I visited your website"
+    else:
+        h1 = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)[1])).strip()
+        seen = f"I am on your website, on the page “{h1}”"
+    text = f"Hi Zunair, I hope you are well. {seen}, and I would like to discuss how you could help me.\n\n{SITE}{url}"
+    return "https://wa.me/923324543705?text=" + urllib.parse.quote(text, safe="")
+
+
 def finish(path):
     """Shared header, footer, icons and generated regions for one page."""
     s = read(path)
@@ -377,6 +413,7 @@ def finish(path):
     s = region(s, "posts", "".join(map(post_card, POSTS[:3])) + "\n")
     hidden = {p["slug"] for p in ALL} - {p["slug"] for p in POSTS}
     s = re.sub(r'<a href="/blog/([^"/]+)/">(.*?)</a>', lambda m: m[2] if m[1] in hidden else m[0], s)
+    s = re.sub(r'<a [^>]*href="https://wa\.me/[^>]*>', lambda m: m[0] if "data-own" in m[0] else re.sub(r'https://wa\.me/[^"]*', whatsapp(url, s), m[0]), s)
     used = set(re.findall(r'href="#i-([a-z-]+)"', s))
     if "<video" in s:
         used |= {"play", "sound", "muted"}
