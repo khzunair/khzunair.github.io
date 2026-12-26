@@ -399,6 +399,9 @@ def whatsapp(url, s):
     return "https://wa.me/923324543705?text=" + urllib.parse.quote(text, safe="")
 
 
+ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c784dee92554b0c8b15b977b0fe7696"}'></script><!-- End Cloudflare Web Analytics -->"""
+
+
 def finish(path):
     """Shared header, footer, icons and generated regions for one page."""
     s = read(path)
@@ -414,6 +417,8 @@ def finish(path):
     hidden = {p["slug"] for p in ALL} - {p["slug"] for p in POSTS}
     s = re.sub(r'<a href="/blog/([^"/]+)/">(.*?)</a>', lambda m: m[2] if m[1] in hidden else m[0], s)
     s = re.sub(r'<a [^>]*href="https://wa\.me/[^>]*>', lambda m: m[0] if "data-own" in m[0] else re.sub(r'https://wa\.me/[^"]*', whatsapp(url, s), m[0]), s)
+    if ANALYTICS not in s:
+        s = s.replace("</body>", f"  {ANALYTICS}\n  </body>", 1)
     used = set(re.findall(r'href="#i-([a-z-]+)"', s))
     if "<video" in s:
         used |= {"play", "sound", "muted"}
