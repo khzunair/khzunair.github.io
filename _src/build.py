@@ -65,7 +65,7 @@ def header(url):
 
 FOOTER = f'''<footer class="site-footer">
       <div class="container footer-inner">
-        <p>© 2026 Zunair Bin Zubair. Entrepreneur, software engineer, AI orchestrator and CEO.</p>
+        <p>© 2026 Zunair Bin Zubair. Entrepreneur, software engineer, AI orchestrator and CEO. Downloading, screenshots and screen recording are not permitted.</p>
         <ul class="footer-links">
           <li><a href="/work/">{ic("globe")}Live projects</a></li>
           <li><a href="/blog/">{ic("pen")}Blog</a></li>
@@ -99,8 +99,7 @@ def img(src, alt, w, h):
 
 
 def video(slug, label, w, h):
-    return f'''<video data-preview muted loop playsinline preload="none" poster="/assets/img/{slug}-app.webp" width="{w}" height="{h}" aria-label="{label}"><source src="/assets/video/{slug}-preview.mp4" type="video/mp4" /></video>
-                <button class="btn video-toggle" type="button" hidden>Pause</button>'''
+    return f'''<video data-preview muted loop playsinline preload="none" poster="/assets/img/{slug}-app.webp" width="{w}" height="{h}" aria-label="{label}"><source src="/assets/video/{slug}-preview.mp4" type="video/mp4" /></video>'''
 
 
 def visit(url, name):
@@ -108,7 +107,7 @@ def visit(url, name):
 
 
 def demo(slug, name, length):
-    return f'<a class="btn btn-solid" href="/assets/video/{slug}-demo.mp4" data-video data-title="{name} demo">{ic("play")}Watch the demo, {length}</a>'
+    return f'<a class="btn btn-solid" href="/work/{slug}/#demo-video" data-video="/assets/video/{slug}-demo.mp4" data-title="{name} demo">{ic("play")}Watch the demo, {length}</a>'
 
 
 def yt(vid, name):
@@ -378,8 +377,8 @@ def finish(path):
     hidden = {p["slug"] for p in ALL} - {p["slug"] for p in POSTS}
     s = re.sub(r'<a href="/blog/([^"/]+)/">(.*?)</a>', lambda m: m[2] if m[1] in hidden else m[0], s)
     used = set(re.findall(r'href="#i-([a-z-]+)"', s))
-    if "video-toggle" in s:
-        used |= {"play", "pause"}
+    if "<video" in s:
+        used |= {"play", "sound", "muted"}
     sprite = "".join(f'\n      <symbol id="i-{k}" viewBox="0 0 24 24">{SYMBOLS[k]}</symbol>' for k in sorted(used))
     s = s.replace("<body>", f'<body>\n    <!-- Icon shapes based on Lucide (lucide.dev), ISC licence -->\n    <svg width="0" height="0" style="position: absolute" aria-hidden="true">{sprite}\n    </svg>', 1)
     write(path, s)
@@ -402,7 +401,7 @@ def check(pages):
 
 build_blog()
 build_pages()
-pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith("_src")]
+pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("_src", "google"))]
 for p in pages:
     finish(p)
 check(pages)

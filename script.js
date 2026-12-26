@@ -39,30 +39,47 @@ document.addEventListener("click", (e) => {
   document.head.append(css, js);
 });
 
-// Looping preview: plays only while visible, never when reduced motion is on, and can be paused.
+// Silent looping preview: plays only while visible, and never when reduced motion is on.
 document.querySelectorAll("[data-preview]").forEach((preview) => {
-  const btn = preview.parentElement.querySelector(".video-toggle");
-  let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let visible = false;
-  const sync = () => {
-    if (wanted && visible) preview.play().catch(() => {});
-    else preview.pause();
-    btn.innerHTML = wanted ? `${icon("pause")}Pause` : `${icon("play")}Play`;
-  };
-  btn.hidden = false;
-  btn.addEventListener("click", () => {
-    wanted = !wanted;
-    sync();
-  });
+  preview.addEventListener("contextmenu", (e) => e.preventDefault());
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
+    if (entry.isIntersecting) preview.play().catch(() => {});
+    else preview.pause();
   }, { threshold: 0.25 }).observe(preview);
 });
 
-// Video chapters: jump the player on this page instead of opening the file.
+// Demo player: sound on, one button to mute. No pause and no download.
+// Browsers refuse sound before a click, so the button starts the video first, and replays it at the end.
+function setUpPlayer(video) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn player-btn";
+  const idle = () => video.paused || video.ended;
+  const draw = () => {
+    btn.innerHTML = idle() ? `${icon("play")}${video.ended ? "Play again" : "Play with sound"}`
+      : video.muted ? `${icon("sound")}Turn sound on` : `${icon("muted")}Mute`;
+    btn.classList.toggle("player-start", idle());
+  };
+  const start = () => video.play().catch(draw);
+  video.controls = false;
+  video.disablePictureInPicture = true;
+  btn.addEventListener("click", () => {
+    if (idle()) start();
+    else video.muted = !video.muted;
+  });
+  video.addEventListener("contextmenu", (e) => e.preventDefault());
+  // A keyboard media key can still pause a video, so carry on if it is still on the page.
+  video.addEventListener("pause", () => { if (video.isConnected && !video.ended) start(); });
+  ["play", "playing", "pause", "ended", "volumechange"].forEach((n) => video.addEventListener(n, draw));
+  video.after(btn);
+  draw();
+}
+
+// Video chapters: jump the player on this page.
 const player = document.getElementById("demo-video");
 if (player) {
+  setUpPlayer(player);
   // Search engines link to chapters as ?t=seconds (see the Clip markup on the page).
   const start = Number(new URLSearchParams(location.search).get("t"));
   if (start > 0) player.currentTime = start;
@@ -76,7 +93,7 @@ if (player) {
   });
 }
 
-// Demo links open in a native <dialog>: data-demo is a YouTube id, data-video marks a local file.
+// Demo links open in a native <dialog>: data-demo is a YouTube id, data-video a local file.
 // showModal() gives Escape-to-close and makes the page behind it inert.
 const dialog = document.getElementById("demo-dialog");
 if (dialog && typeof dialog.showModal === "function") {
@@ -99,13 +116,15 @@ if (dialog && typeof dialog.showModal === "function") {
       media.allowFullscreen = true;
     } else {
       media = document.createElement("video");
-      media.src = link.href;
-      media.controls = true;
-      media.autoplay = true;
+      media.src = link.dataset.video;
       media.playsInline = true;
     }
     frame.replaceChildren(media);
     dialog.showModal();
+    if (link.dataset.video) {
+      setUpPlayer(media);
+      media.play().catch(() => {});
+    }
     dialog.querySelector("[data-close]").focus();
   });
 
@@ -114,8 +133,9 @@ if (dialog && typeof dialog.showModal === "function") {
     if (e.target === dialog) dialog.close(); // backdrop click
   });
   dialog.addEventListener("close", () => {
-    frame.querySelector("video")?.pause();
-    frame.replaceChildren(); // stop playback
+    const video = frame.querySelector("video");
+    frame.replaceChildren(); // removed first, so the player does not resume
+    video?.pause();
     if (opener) opener.focus();
   });
 }
