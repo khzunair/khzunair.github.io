@@ -272,6 +272,7 @@
       <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.08a1 1 0 0 0 0 1.84l8.57 3.9a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5"/></symbol>
       <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.090 10.370A6 6 0 1 1 10.340 18M7 6h1v4M16.710 13.880l.7.710-2.820 2.820"/></symbol>
       <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
       <symbol id="i-contract" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M8 9h2M8 13h8M8 18c1-2 2-2 2.5-.7S12 18.5 13 17s1.5 1 3 1"/></symbol>
       <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.28 3.66a1 1 0 0 0 1.51-.29zM5 21h14"/></symbol>
@@ -320,7 +321,7 @@
             <li><a href="/work/"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg><span><span class="nav-live">Live </span>projects</span></a></li>
             <li><a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg><span>Blog</span></a></li>
             <li><a href="/tools/"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg><span>Tools</span></a></li>
-            <li><a href="/#consulting"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg><span>Consulting</span></a></li>
+            <li><a href="/consulting/"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg><span>Consulting</span></a></li>
             <li><a href="/about/"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg><span>About</span></a></li>
             <li><a href="/#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Contact</span></a></li>
           </ul>
@@ -418,7 +419,7 @@
                 <div class="actions"><a class="btn btn-solid" href="https://www.mededport.com/" aria-label="Visit site: mededport.com">Visit site<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a><a class="btn" href="/work/mededport/"><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>Case study</a></div>
               </div>
             </article>
-            <article class="card c-planteria">
+            <article class="card c-planteria" id="planteria">
               <div class="card-media"><img src="/assets/img/planteria.webp" alt="Planteria title screen: Smart solutions for greener growth" width="1000" height="563" loading="lazy" decoding="async" /></div>
               <div class="card-text">
                 <p class="card-role"><svg class="icon" aria-hidden="true"><use href="#i-leaf" /></svg>React Native app</p>
@@ -427,7 +428,7 @@
                 <div class="actions"><a class="btn btn-solid" href="https://youtu.be/uYJc3JNPHp4" data-demo="uYJc3JNPHp4" data-title="Planteria demo"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>Watch the demo</a></div>
               </div>
             </article>
-            <article class="card c-hireflow">
+            <article class="card c-hireflow" id="hireflow">
               <div class="card-media"><img src="/assets/img/hireflow.webp" alt="HireFlow home page: Our AI matches your job with the perfect resume" width="1000" height="490" loading="lazy" decoding="async" /></div>
               <div class="card-text">
                 <p class="card-role"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>Hackathon team of three</p>
@@ -436,7 +437,7 @@
                 <div class="actions"><a class="btn btn-solid" href="https://youtu.be/RRopdNR0Mxg" data-demo="RRopdNR0Mxg" data-title="HireFlow demo"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>Watch the demo</a></div>
               </div>
             </article>
-            <article class="card c-career">
+            <article class="card c-career" id="career-navigator">
               <div class="card-media"><img src="/assets/img/career-navigator.webp" alt="Career Navigator home page: Unlock your tech potential" width="878" height="648" loading="lazy" decoding="async" /></div>
               <div class="card-text">
                 <p class="card-role"><svg class="icon" aria-hidden="true"><use href="#i-split" /></svg>AI product</p>
@@ -532,6 +533,14 @@
           <h2 id="blog-title">Lately, in writing</h2>
           <div class="posts posts-3"><!-- posts -->
             <article class="post-card p-dawn">
+              <svg class="cover" viewBox="0 0 400 210" role="img" aria-label="Four connected steps: enquiry, quotation, order and invoice"><path class="draw" pathLength="1" d="M96 105H304" /><g class="box"><rect x="10" y="72" width="86" height="66" rx="12" /><rect x="112" y="72" width="82" height="66" rx="12" /><rect x="210" y="72" width="82" height="66" rx="12" /></g><rect class="solid" x="308" y="72" width="82" height="66" rx="12" /><use href="#i-inbox" x="41" y="80" width="24" height="24" /><use href="#i-contract" x="141" y="80" width="24" height="24" /><use href="#i-factory" x="239" y="80" width="24" height="24" /><g class="inv"><use href="#i-coins" x="337" y="80" width="24" height="24" /></g><text x="53" y="126" text-anchor="middle">Enquiry</text><text x="153" y="126" text-anchor="middle">Quote</text><text x="251" y="126" text-anchor="middle">Order</text><text class="inv" x="349" y="126" text-anchor="middle">Invoice</text></svg>
+              <div>
+                <p class="post-meta"><span>Business</span><time datetime="2026-12-27">27 December 2026</time><span>3 min read</span></p>
+                <h3><a href="/blog/crm-for-exporters/">Your best client is waiting for a reply you forgot to send</a></h3>
+                <p class="muted">Orders are seldom lost to a cheaper rival. They are lost in a chat, on a Tuesday. A tour of the system I run my export business on.</p>
+              </div>
+            </article>
+            <article class="post-card p-dawn">
               <svg class="cover" viewBox="0 0 400 210" role="img" aria-label="A timeline: memorandum signed on 24 December, jobs study due on 7 February, contractor review due on 24 March"><path class="draw" pathLength="1" d="M70 92H330" /><g class="box"><circle cx="70" cy="92" r="34" /><circle cx="200" cy="92" r="34" /></g><circle class="solid" cx="330" cy="92" r="40" /><use href="#i-file" x="55" y="77" width="30" height="30" /><use href="#i-search" x="185" y="77" width="30" height="30" /><g class="inv"><use href="#i-building" x="313" y="75" width="34" height="34" /></g><text x="70" y="156" text-anchor="middle">Signed</text><text x="70" y="176" text-anchor="middle">24 Dec</text><text x="200" y="156" text-anchor="middle">Jobs study</text><text x="200" y="176" text-anchor="middle">7 Feb</text><text x="330" y="156" text-anchor="middle">Contractors</text><text x="330" y="176" text-anchor="middle">24 Mar</text></svg>
               <div>
                 <p class="post-meta"><span>Careers</span><time datetime="2026-12-27">27 December 2026</time><span>3 min read</span></p>
@@ -545,14 +554,6 @@
                 <p class="post-meta"><span>Markets</span><time datetime="2026-12-26">26 December 2026</time><span>2 min read</span></p>
                 <h3><a href="/blog/gold-forex-market-closed-christmas-2026/">The markets are closed. Your homework is not.</a></h3>
                 <p class="muted">Gold and forex reopen on Monday 28 December. The hours in Pakistan time, and a better use of the pause than refreshing a frozen chart.</p>
-              </div>
-            </article>
-            <article class="post-card p-dawn">
-              <svg class="cover" viewBox="0 0 400 210" role="img" aria-label="Line chart of month-end gold prices: rising to 5,278 dollars in February 2026, then falling to about 3,637 dollars in December"><path class="dash" d="M20 176H380" /><path class="draw" pathLength="1" stroke-width="4" d="M26 119 L52 114 L79 81 L106 56 L132 93 L158 96 L185 101 L212 133 L238 131 L264 106 L291 124 L318 141 L344 156 L370 156" /><circle class="solid" cx="106" cy="56" r="7" /><circle class="solid" cx="370" cy="156" r="7" /><text x="120" y="58">$5,278, February</text><text x="318" y="169" text-anchor="end">$3,637 now</text><text x="20" y="199">Nov 2025</text><text x="380" y="199" text-anchor="end">Dec 2026</text></svg>
-              <div>
-                <p class="post-meta"><span>Markets</span><time datetime="2026-12-26">26 December 2026</time><span>2 min read</span></p>
-                <h3><a href="/blog/gold-price-record-and-fall-2026/">Gold reached $5,500, then remembered gravity.</a></h3>
-                <p class="muted">A record in January, a fall of more than a third by December. What happened, and what the World Gold Council expects next.</p>
               </div>
             </article>
           <!-- /posts --></div>
@@ -618,6 +619,34 @@
         </div>
       </section>
 
+      <section id="message" class="section" aria-labelledby="message-title">
+        <div class="container faq-grid">
+          <div>
+            <h2 id="message-title">Put it in writing</h2>
+            <p>Two or three sentences are plenty. Tell me what you do, what goes wrong and what you would prefer.</p>
+          </div>
+          <!-- form -->
+        <form class="message-form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="c9cad707-c641-4153-86a1-9d8fc8255426" />
+          <input type="hidden" name="subject" value="New enquiry from your website" />
+          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" required /></label>
+          <p class="muted" id="reach">An email address or a phone number is enough. Both are welcome.</p>
+          <div class="pair">
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="reach" /></label>
+            <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\(\) \-]{7,24}" title="Digits, spaces, brackets, + and - only" placeholder="+92 300 1234567" aria-describedby="reach" /></label>
+          </div>
+          <label>What would you like to solve?<textarea name="message" rows="6" minlength="10" maxlength="3000" required></textarea></label>
+          <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+          <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Send message</button>
+          <p class="form-status" role="status"></p>
+          <p class="muted">Your message reaches my inbox through Web3Forms, which keeps a copy. hCaptcha checks for robots. I use your details only to reply.</p>
+          <noscript><p>The form needs JavaScript. Please <a href="mailto:zunairkhawajaa@gmail.com">send an email</a> instead.</p></noscript>
+        </form>
+          <!-- /form -->
+        </div>
+      </section>
+
       <section id="contact" class="contact" aria-labelledby="contact-title">
         <div class="container contact-grid">
           <div>
@@ -626,7 +655,7 @@
             <div class="actions">
               <a class="btn btn-light" href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a>
               <a class="btn" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20visited%20your%20website%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2F"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a>
-              <a class="btn" href="mailto:zunairkhawajaa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email</a>
+              <a class="btn" href="#message"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Send a message</a>
             </div>
           </div>
           <img src="/assets/img/zunair-bin-zubair-cutout.webp" alt="" width="900" height="1076" loading="lazy" decoding="async" />
@@ -647,6 +676,8 @@
               <li><a href="/work/"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg>Live projects</a></li>
               <li><a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>Blog</a></li>
               <li><a href="/tools/"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg>Tools</a></li>
+              <li><a href="/consulting/"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg>Consulting</a></li>
+              <li><a href="/ielts-band-calculator/"><svg class="icon" aria-hidden="true"><use href="#i-cap" /></svg>IELTS band calculator</a></li>
               <li><a href="/about/"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg>About</a></li>
             </ul>
           </nav>
@@ -674,19 +705,21 @@
       </div>
     </footer>
 
+    <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">Project demo</h2>
+        <div class="actions">
+          <a class="btn btn-light" href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a>
+          <button class="btn" type="button" data-close>Close</button>
+        </div>
+      </div>
+      <div class="demo-frame"></div>
+    </dialog>
+
     <a class="wa-float meet-float" href="https://calendly.com/zunairkhawajaa" aria-label="Book a meeting" title="Book a meeting"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg></a>
     <a class="wa-float" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20visited%20your%20website%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2F" aria-label="Chat with Zunair on WhatsApp">
       <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>
       <span>WhatsApp</span>
     </a>
-
-    <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
-      <div class="demo-head">
-        <h2 id="demo-title">Project demo</h2>
-        <button class="btn" type="button" data-close>Close</button>
-      </div>
-      <div class="demo-frame"></div>
-    </dialog>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c784dee92554b0c8b15b977b0fe7696"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>

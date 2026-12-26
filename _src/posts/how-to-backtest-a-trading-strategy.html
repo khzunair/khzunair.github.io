@@ -1,0 +1,75 @@
+title: Your strategy has a past. Ask to see it.
+seo: How to Backtest a Trading Strategy: An Honest Guide
+desc: How to backtest a trading strategy in seven steps, with costs, unseen data and a comparison with random entries. Includes a real signal that failed the test.
+teaser: A popular chart pattern won 46% of 1,104 test trades and still lost money. How to find that out before your account does.
+date: 2027-01-06
+order: 01
+topic: Markets
+colour: trading
+cover_alt: A signal passes through a test of 1,104 trades and is stamped as a loser
+project: Innovo Trader
+panel: See signals judged by their record | Innovo Trader puts each signal beside its own test result, checks a plan against your rules and never places a trade. | Do you want your own rules tested and displayed this way? I can build it for you.
+cta: Do you have rules that deserve a test? | I build the software. The decisions, and the money, remain yours.
+---
+<path class="draw" pathLength="1" d="M116 105H146M264 105H294" /><g class="box"><rect x="12" y="62" width="104" height="86" rx="12" /><rect x="294" y="62" width="94" height="86" rx="12" /></g><rect class="solid" x="146" y="48" width="118" height="114" rx="14" /><use href="#i-candles" x="50" y="74" width="28" height="28" /><use href="#i-alert" x="327" y="74" width="28" height="28" /><text x="64" y="132" text-anchor="middle">Signal</text><text class="inv" x="205" y="104" text-anchor="middle" style="font-size: 28px">1,104</text><text class="inv" x="205" y="130" text-anchor="middle">trades</text><text x="341" y="132" text-anchor="middle">Lost</text>
+---
+<div class="summary"><p><strong>In short:</strong> to backtest a strategy, write exact rules, apply them to past prices, subtract every cost and check the result on data that you did not use to design it. Then compare it with random entries. If it cannot beat a coin, it is not a strategy. It is a hobby with fees.</p></div>
+
+<p>Every signal looks clever on the chart where it worked. A backtest visits the other charts.</p>
+
+<h2>What is backtesting?</h2>
+<p>It is a rehearsal with old prices. You apply fixed rules to history and record what would have happened. It cannot tell you that a strategy will work. It is extremely good at telling you that one did not.</p>
+
+<h2>What does a failed test look like?</h2>
+<p>Here is one from my own dashboard. The signal is a well-known candle pattern called three white soldiers, on the five-minute chart of the pound against the yen.</p>
+<figure><a href="/assets/img/innovo-record.webp" data-shot data-title="The dashboard marks a losing signal in red"><img src="/assets/img/innovo-record.webp" alt="A signal marked in red: lost money in testing, 46.2 per cent of 1,104 trades won" width="1680" height="855" loading="lazy" decoding="async" /></a><figcaption>The dashboard marks a losing signal in red</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Measure</th><th>Result</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Trades tested</td><td>1,104</td><td>Enough to take seriously</td></tr>
+<tr><td>Won</td><td>46.2%</td><td>With equal wins and losses, you need more than 50%</td></tr>
+<tr><td>Average result</td><td>−$24 for each $100 risked</td><td>After trading costs</td></tr>
+<tr><td>Against random entries</td><td>Better than only 4% of them</td><td>A coin would have been the superior analyst</td></tr>
+</tbody></table></div>
+<p>The pattern has a splendid name and a following. It did not have an edge, at least in this market, on this chart and in this period.</p>
+
+<h2>How do you backtest a strategy, step by step?</h2>
+<ol>
+<li><strong>Write rules that a stranger could follow.</strong> “Buy when it looks strong” is a mood.</li>
+<li><strong>Fix the exit first.</strong> Decide the stop-loss and target before you see the result.</li>
+<li><strong>Collect enough history,</strong> including calm, busy and unpleasant periods.</li>
+<li><strong>Subtract every cost:</strong> spread, commission and slippage.</li>
+<li><strong>Hold some data back.</strong> Design on one part, then test once on the part you have not touched.</li>
+<li><strong>Compare with random entries</strong> that use the same stops and targets.</li>
+<li><strong>Then practise forward,</strong> with a demo account, before real money is involved.</li>
+</ol>
+
+<h2>How many trades are enough?</h2>
+<p>More than you would like. Thirty trades can be luck. A few hundred begin to say something. In the dashboard, a tip with 34 finished trades and a 68% win rate still receives the verdict “this could easily be luck”.</p>
+
+<h2>Can a good strategy still fail?</h2>
+<p>Easily, if you risk too much on each trade. I ran a simulation of a trading challenge: win 40% of trades, earn twice what you risk, gain 10% within 60 days and never fall by 10%.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Risk on each trade</th><th>Reached the target</th><th>Broke the maximum loss</th></tr></thead>
+<tbody>
+<tr><td>0.25%</td><td>1.2%</td><td>0.0%</td></tr>
+<tr><td>0.5%</td><td>31.9%</td><td>0.5%</td></tr>
+<tr><td>1%</td><td>70.4%</td><td>9.6%</td></tr>
+<tr><td>1.5%</td><td>73.2%</td><td>18.2%</td></tr>
+<tr><td>2%</td><td>62.9%</td><td>17.9%</td></tr>
+</tbody></table></div>
+<p>The strategy is identical in every row. Only the size changes. At 2% it reaches the target less often than at 1%, which is an expensive way to learn arithmetic. The figures describe a model, not a promise.</p>
+
+<h2>Which mistakes flatter a backtest?</h2>
+<ul>
+<li>Testing fifty versions and reporting the best one</li>
+<li>Using information that was not available at the time</li>
+<li>Forgetting the spread, which never forgets you</li>
+<li>Stopping the test after a pleasant month</li>
+<li>Removing the trades that you “would not have taken”</li>
+</ul>
+
+<h2>Do you need special software?</h2>
+<p>A spreadsheet is enough for a first test. Software helps when you want costs, unseen data and random comparisons applied every time, including on the days when you would rather not know. That is why I built <a href="/work/innovo-trader/">Innovo Trader</a>.</p>
+<p>If you trade from Pakistan, read <a href="/blog/is-forex-trading-legal-in-pakistan/">what is legal and what is not</a> first.</p>
+<p class="muted">Research and education only. Not financial advice. Test results come from past prices and do not predict future results. You can lose money when trading.</p>

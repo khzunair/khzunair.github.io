@@ -43,7 +43,7 @@ def nice(d):
 MEET = "https://calendly.com/zunairkhawajaa"
 WA = "https://wa.me/923324543705?text=Hello%20Zunair%2C%20I%20would%20like%20to%20arrange%20a%20discussion."
 NAV = [("/work/", "globe", '<span class="nav-live">Live </span>projects'), ("/blog/", "pen", "Blog"), ("/tools/", "sparkles", "Tools"),
-       ("/#consulting", "compass", "Consulting"), ("/about/", "user", "About"), ("/#contact", "mail", "Contact")]
+       ("/consulting/", "compass", "Consulting"), ("/about/", "user", "About"), ("/#contact", "mail", "Contact")]
 
 
 def header(url):
@@ -76,6 +76,8 @@ FOOTER = f'''<footer class="site-footer">
               <li><a href="/work/">{ic("globe")}Live projects</a></li>
               <li><a href="/blog/">{ic("pen")}Blog</a></li>
               <li><a href="/tools/">{ic("sparkles")}Tools</a></li>
+              <li><a href="/consulting/">{ic("compass")}Consulting</a></li>
+              <li><a href="/ielts-band-calculator/">{ic("cap")}IELTS band calculator</a></li>
               <li><a href="/about/">{ic("user")}About</a></li>
             </ul>
           </nav>
@@ -102,6 +104,38 @@ FOOTER = f'''<footer class="site-footer">
         </div>
       </div>
     </footer>'''
+
+
+# The contact form. Web3Forms emails each message; its access key is public by design (it can only send to
+# its owner). Without a key the live site shows email and WhatsApp instead, and only --preview shows the form.
+# In the Web3Forms dashboard, hCaptcha must be switched on for the form, or robots can skip it.
+FORM_KEY = "c9cad707-c641-4153-86a1-9d8fc8255426"
+
+
+def form():
+    if not (FORM_KEY or PREVIEW):
+        return f'''
+        <div class="actions"><a class="btn btn-primary" href="{WA}">{ic("whatsapp", "icon-fill")}WhatsApp</a><a class="btn" href="mailto:zunairkhawajaa@gmail.com">{ic("mail")}Email</a></div>
+'''
+    return f'''
+        <form class="message-form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="{FORM_KEY}" />
+          <input type="hidden" name="subject" value="New enquiry from your website" />
+          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" required /></label>
+          <p class="muted" id="reach">An email address or a phone number is enough. Both are welcome.</p>
+          <div class="pair">
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="reach" /></label>
+            <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="24" pattern="[0-9+\\(\\) \\-]{{7,24}}" title="Digits, spaces, brackets, + and - only" placeholder="+92 300 1234567" aria-describedby="reach" /></label>
+          </div>
+          <label>What would you like to solve?<textarea name="message" rows="6" minlength="10" maxlength="3000" required></textarea></label>
+          <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
+          <button class="btn btn-primary" type="submit">{ic("mail")}Send message</button>
+          <p class="form-status" role="status"></p>
+          <p class="muted">Your message reaches my inbox through Web3Forms, which keeps a copy. hCaptcha checks for robots. I use your details only to reply.</p>
+          <noscript><p>The form needs JavaScript. Please <a href="mailto:zunairkhawajaa@gmail.com">send an email</a> instead.</p></noscript>
+        </form>
+'''
 
 
 def cta(h, p):
@@ -152,6 +186,33 @@ PROJECTS = [
 ]
 
 
+PROJECT = {r[4]: r for r in PROJECTS}
+# Where the project card links to the website, the panel inside an article plays the demo.
+DEMO = {"Dawn Prowear": f'<a class="btn btn-solid" href="/work/dawn-prowear/#gallery">{ic("search")}See the screens</a>', "Tameer.ai": yt("4qYKpLCsPv0", "Tameer.ai"), "MedEdPort": yt("jPUgrTiLmxM", "MedEdPort")}
+
+
+def panel(p, url):
+    """Product panel inside an article: the demo first, then three ways to reach me."""
+    head, text, offer = p["panel"].split(" | ")
+    cls, _, media, _, name, slug, *_, btn = PROJECT[p["project"]]
+    hello = f"I read your article “{p['title']}” and I am interested in {name}. Could you please tell me how you could build something similar for me?"
+    wa = urllib.parse.quote(f"Hi Zunair, I hope you are well. {hello}\n\n{SITE}{url}", safe="")
+    mail = urllib.parse.quote(f"Hi Zunair,\n\nI hope you are well. {hello}\n\nPage: {SITE}{url}\n\nKind regards,\n", safe="")
+    more = f'<a class="btn" href="/work/{slug}/">{ic("file")}How it works</a>' if slug else f'<a class="btn" href="/work/">{ic("briefcase")}All projects</a>'
+    return f'''<section class="promo {cls}" aria-labelledby="promo-title">
+<div class="promo-media">{media}</div>
+<div class="promo-text">
+<h2 id="promo-title">{head}</h2>
+<p>{text}</p>
+<div class="actions">{DEMO.get(name, btn)}{more}</div>
+<p class="promo-offer">{offer}</p>
+<div class="actions"><a class="btn" href="{MEET}">{ic("calendar")}Book a meeting</a><a class="btn" data-own href="https://wa.me/923324543705?text={wa}">{ic("whatsapp", "icon-fill")}WhatsApp</a><a class="btn" href="mailto:zunairkhawajaa@gmail.com?subject={urllib.parse.quote(name + ": something similar for me")}&amp;body={mail}">{ic("mail")}Email</a></div>
+</div>
+</section>
+
+'''
+
+
 def gallery():
     out = ""
     for cls, size, media, icon, name, slug, role, text, btn in PROJECTS:
@@ -159,7 +220,7 @@ def gallery():
         case = f'<a class="btn" href="/work/{slug}/">{ic("file")}Case study</a>' if slug else ""
         acts = f'\n                <div class="actions">{btn}{case}</div>' if btn or case else ""
         out += f'''
-            <article class="card {cls}{" card-lg" if size else ""}">
+            <article class="card {cls}{" card-lg" if size else ""}"{"" if slug else f' id="{name.lower().replace(" ", "-")}"'}>
               <div class="card-media">{media}</div>
               <div class="card-text">
                 <p class="card-role">{ic(icon)}{role}</p>
@@ -267,7 +328,7 @@ def page(url, title, desc, main, graph, og="og-image.png", noindex=False, kind="
       {ic("whatsapp", "icon-fill")}
       <span>WhatsApp</span>
     </a>
-{DIALOG if "data-video" in main or "data-demo" in main or "<!-- gallery -->" in main else ""}  </body>
+  </body>
 </html>
 '''
 
@@ -276,7 +337,10 @@ DIALOG = '''
     <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
       <div class="demo-head">
         <h2 id="demo-title">Project demo</h2>
-        <button class="btn" type="button" data-close>Close</button>
+        <div class="actions">
+          <a class="btn btn-light" href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a>
+          <button class="btn" type="button" data-close>Close</button>
+        </div>
       </div>
       <div class="demo-frame"></div>
     </dialog>
@@ -294,22 +358,18 @@ def crumbs_ld(*items):
 
 def build_post(p):
     url = f'/blog/{p["slug"]}/'
-    name, slug, line = p["project"].split(" | ")
-    link = slug if slug.startswith("/") else f"/work/{slug}/"
     others = [q for q in POSTS if q is not p]
     near = sorted(others, key=lambda q: q["topic"] != p["topic"])[:2]
-    # A post with its own project panel does not need the short note as well.
-    note = "" if 'class="promo"' in p["body"] else f'''<aside class="summary project-note">
-          <p><strong>From my own work: <a href="{link}">{name}</a>.</strong> {line}</p>
-        </aside>'''
+    # The panel goes before the third heading, unless the post says otherwise.
+    at = [m.start() for m in re.finditer("<h2", p["body"])][int(p.get("panel_at", 3)) - 1]
+    body = p["body"][:at] + panel(p, url) + p["body"][at:]
     main = f'''<main id="main" class="article post p-{p["colour"]}">
       <div class="container narrow">
         {crumbs(("Home", "/"), ("Blog", "/blog/"), (p["topic"], ""))}
         <h1>{p["title"]}</h1>
         <p class="post-meta">By <a href="/about/" rel="author">Zunair Bin Zubair</a>{when(p)}<span>{p["mins"]} min read</span></p>
         {cover(p)}
-        {p["body"]}
-        {note}
+        {body}
         <h2>{ic("pen")}Read next</h2>
         <div class="posts posts-2">{"".join(map(post_card, near))}
         </div>
@@ -363,18 +423,22 @@ def build_pages():
         head, main = read(f).split("\n---\n", 1)
         p = dict(l.split(": ", 1) for l in head.splitlines())
         url = f"/{os.path.basename(f)[:-5]}/"
-        ld = [crumbs_ld(("Home", "/"), (p["name"], url)), {"@type": "CollectionPage", "@id": SITE + url, "url": SITE + url, "name": p["title"], "description": p["desc"], "author": AUTHOR, "inLanguage": "en"}]
+        faq = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", main, re.S)]
+        more = [json.loads(p["ld"])] if "ld" in p else []
+        if faq:
+            more.append({"@type": "FAQPage", "mainEntity": faq})
+        ld = more + [crumbs_ld(("Home", "/"), (p["name"], url)), {"@type": p.get("type", "CollectionPage"), "@id": SITE + url, "url": SITE + url, "name": p["title"], "description": p["desc"], "author": AUTHOR, "inLanguage": "en"}]
         main = f'''<main id="main" class="article">
       <div class="container">
 {main.strip()}
-        {cta("Impressed, or merely curious?", "Either is a respectable reason to talk.")}
+        {cta(*p.get("cta", "Impressed, or merely curious? | Either is a respectable reason to talk.").split(" | "))}
       </div>
     </main>'''
-        write(url[1:] + "index.html", page(url, p["title"], p["desc"], main, ld))
+        write(url[1:] + "index.html", page(url, p["title"], p["desc"], main, ld, p.get("og", "og-image.png")))
 
 
 def related(url):
-    ps = [p for p in POSTS if f'"{url}"' in p["body"] or p["project"].split(" | ")[1] == url.split("/")[-2]]
+    ps = [p for p in POSTS if f'"{url}"' in p["body"] or PROJECT[p["project"]][5] == url.split("/")[-2]]
     if not ps:
         return "\n"
     return f'''
@@ -399,9 +463,6 @@ def whatsapp(url, s):
     return "https://wa.me/923324543705?text=" + urllib.parse.quote(text, safe="")
 
 
-ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c784dee92554b0c8b15b977b0fe7696"}'></script><!-- End Cloudflare Web Analytics -->"""
-
-
 def finish(path):
     """Shared header, footer, icons and generated regions for one page."""
     s = read(path)
@@ -411,14 +472,16 @@ def finish(path):
     s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: FOOTER, s, flags=re.S)
     s = region(s, "gallery", gallery())
     s = region(s, "hub", hub())
+    s = region(s, "form", form())
     if url.startswith("/work/") and url != "/work/":
         s = region(s, "related", related(url))
     s = region(s, "posts", "".join(map(post_card, POSTS[:3])) + "\n")
     hidden = {p["slug"] for p in ALL} - {p["slug"] for p in POSTS}
     s = re.sub(r'<a href="/blog/([^"/]+)/">(.*?)</a>', lambda m: m[2] if m[1] in hidden else m[0], s)
     s = re.sub(r'<a [^>]*href="https://wa\.me/[^>]*>', lambda m: m[0] if "data-own" in m[0] else re.sub(r'https://wa\.me/[^"]*', whatsapp(url, s), m[0]), s)
-    if ANALYTICS not in s:
-        s = s.replace("</body>", f"  {ANALYTICS}\n  </body>", 1)
+    s = re.sub(r'\s*<dialog class="demo-dialog".*?</dialog>\n?', "\n", s, flags=re.S)
+    if re.search(r"\sdata-(demo=|video=|shot\b)", s):
+        s = s.replace("</footer>\n", "</footer>\n" + DIALOG, 1)
     used = set(re.findall(r'href="#i-([a-z-]+)"', s))
     if "<video" in s:
         used |= {"play", "sound", "muted"}

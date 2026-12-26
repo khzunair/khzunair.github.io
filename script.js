@@ -2,6 +2,25 @@
 
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}" /></svg>`;
 
+// Visitor counting (Cloudflare Web Analytics, no cookies). Open any page with ?notrack=1 to leave this
+// browser out of the figures, and with ?notrack=0 to count it again. Only the live site is counted.
+(() => {
+  const flag = new URLSearchParams(location.search).get("notrack");
+  let off = false;
+  try {
+    if (flag === "1") localStorage.setItem("notrack", "1");
+    if (flag === "0") localStorage.removeItem("notrack");
+    off = localStorage.getItem("notrack") === "1";
+  } catch {} // storage is blocked: count the visit as usual
+  if (flag) alert(off ? "Visits from this browser are not counted." : "Visits from this browser are counted.");
+  if (off || location.hostname !== "khzunair.github.io") return;
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.dataset.cfBeacon = '{"token": "2c784dee92554b0c8b15b977b0fe7696"}';
+  document.head.append(s);
+})();
+
 // One timer for everything: the hero title, its sentence and tab, the portrait and the buttons change together.
 // Pages without the hero change only their meeting buttons. Choosing a tab stops the rotation on that colour.
 const themes = [["--dawn", "--ink"], ["--mededport", "--bg"], ["--ielts", "--bg"]]; // background, text
@@ -101,7 +120,7 @@ if (dialog && typeof dialog.showModal === "function") {
   let opener = null;
 
   document.addEventListener("click", (e) => {
-    const link = e.target.closest("a[data-demo], a[data-video]");
+    const link = e.target.closest("a[data-demo], a[data-video], a[data-shot]");
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     opener = link;
@@ -113,6 +132,10 @@ if (dialog && typeof dialog.showModal === "function") {
       media.title = title.textContent;
       media.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       media.allowFullscreen = true;
+    } else if ("shot" in link.dataset) {
+      media = document.createElement("img");
+      media.src = link.href;
+      media.alt = link.querySelector("img").alt;
     } else {
       media = document.createElement("video");
       media.src = link.dataset.video;
@@ -129,7 +152,8 @@ if (dialog && typeof dialog.showModal === "function") {
 
   dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close(); // backdrop click
+    // The backdrop closes the demo. So does booking: the calendar would otherwise open behind it.
+    if (e.target === dialog || e.target.closest('a[href^="https://calendly.com/"]')) dialog.close();
   });
   dialog.addEventListener("close", () => {
     const video = frame.querySelector("video");
@@ -137,4 +161,55 @@ if (dialog && typeof dialog.showModal === "function") {
     video?.pause();
     if (opener) opener.focus();
   });
+}
+
+// Contact form: name, message and at least one way to reply. The robot check loads on first use only.
+for (const form of document.querySelectorAll(".message-form")) {
+  const status = form.querySelector(".form-status");
+  const { email, phone } = form.elements;
+  const reachable = () => email.setCustomValidity(email.value.trim() || phone.value.trim() ? "" : "Please leave an email address or a phone number.");
+  reachable();
+  form.addEventListener("input", reachable);
+  form.addEventListener("focusin", () => {
+    const s = document.createElement("script");
+    s.src = "https://js.hcaptcha.com/1/api.js";
+    s.async = true;
+    document.head.append(s);
+  }, { once: true });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries([...new FormData(form)].filter(([, v]) => v));
+    delete data["g-recaptcha-response"]; // hCaptcha adds this twin field, and Web3Forms refuses it as a paid feature
+    if (data.botcheck) return;
+    if (!data["h-captcha-response"]) return void (status.textContent = "Please tick the box that says you are human.");
+    const button = form.querySelector("[type=submit]");
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, page: location.pathname }) });
+      if (!res.ok) throw new Error(`${res.status} ${(await res.json().catch(() => ({}))).message ?? ""}`);
+      form.reset();
+      reachable();
+      status.textContent = "Thank you. Your message has arrived, and I will reply personally.";
+    } catch (err) {
+      console.error("Contact form:", err.message);
+      status.textContent = "The message was not sent, and your text is still here. Please try again, or use WhatsApp.";
+    }
+    window.hcaptcha?.reset();
+    button.disabled = false;
+  });
+}
+
+// IELTS band calculator. Official rule: average the four skills, then round to the nearest half band, ties upwards.
+const bands = document.querySelector(".band-form");
+if (bands) {
+  const show = () => {
+    const total = [...bands.querySelectorAll("select")].reduce((t, s) => t + Number(s.value), 0);
+    const overall = Math.round(total / 2) / 2;
+    const gap = (overall + 0.25) * 4 - total;
+    bands.querySelector("output").textContent = overall.toFixed(1);
+    bands.querySelector(".band-note").textContent = `Your average is ${total / 4}. ` + (overall === 9 ? "There is nothing left to improve. Do try to be modest about it." : `For ${(overall + 0.5).toFixed(1)} overall, your four scores need ${gap} more ${gap === 1 ? "band" : "bands"} between them.`);
+  };
+  bands.addEventListener("input", show);
+  show();
 }

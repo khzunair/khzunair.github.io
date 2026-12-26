@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hostel Buddy: Roommate Finder for Pakistan | Zunair Bin Zubair</title>
+    <title>Hostel and Roommate Marketplace: Hostel Buddy | Zunair Bin Zubair</title>
     <meta
       name="description"
-      content="How I built Hostel Buddy, a free platform for finding compatible roommates and hostels in Pakistan, with Next.js, PostgreSQL and Cloudflare Workers."
+      content="How Hostel Buddy, my free platform for Pakistan, matches roommates, checks every hostel listing and protects phone numbers. A case study in building trust."
     />
     <link rel="canonical" href="https://khzunair.github.io/work/hostel-buddy/" />
     <meta name="theme-color" content="#ffffff" />
@@ -14,20 +14,20 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Zunair Bin Zubair" />
     <meta property="og:url" content="https://khzunair.github.io/work/hostel-buddy/" />
-    <meta property="og:title" content="Hostel Buddy: roommate matching and hostel listings for Pakistan" />
+    <meta property="og:title" content="A marketplace built on trust: Hostel Buddy" />
     <meta
       property="og:description"
-      content="A free platform I designed and built: compatible roommates, checked hostel listings and safer contact."
+      content="Matched roommates, reviewed hostels and protected phone numbers, on one platform."
     />
     <meta property="og:image" content="https://khzunair.github.io/assets/img/hostel-buddy-home.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="750" />
     <meta property="og:image:alt" content="Hostel Buddy homepage: Find a roommate you can actually live with" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Hostel Buddy: roommate matching and hostel listings for Pakistan" />
+    <meta name="twitter:title" content="A marketplace built on trust: Hostel Buddy" />
     <meta
       name="twitter:description"
-      content="A free platform I designed and built: compatible roommates, checked hostel listings and safer contact."
+      content="Matched roommates, reviewed hostels and protected phone numbers, on one platform."
     />
     <meta name="twitter:image" content="https://khzunair.github.io/assets/img/hostel-buddy-home.webp" />
     <meta name="twitter:image:alt" content="Hostel Buddy homepage: Find a roommate you can actually live with" />
@@ -72,12 +72,17 @@
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
       <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.08a1 1 0 0 0 0 1.84l8.57 3.9a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5"/></symbol>
       <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
       <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
       <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
       <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4M9 18c-4.51 2-5-2-7-2"/></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+      <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12l9.17 4.17a2 2 0 0 0 1.66 0L22 12M2 17l9.17 4.17a2 2 0 0 0 1.66 0L22 17"/></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
       <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
       <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.4 3.6a2 2 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
@@ -89,7 +94,6 @@
       <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8z" /><path d="M8.9 7.4c-.2-.45-.4-.46-.6-.47h-.5a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.24c0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.18-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.84-2z" /></symbol>
-      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
     </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
@@ -101,7 +105,7 @@
             <li><a href="/work/" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg><span><span class="nav-live">Live </span>projects</span></a></li>
             <li><a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg><span>Blog</span></a></li>
             <li><a href="/tools/"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg><span>Tools</span></a></li>
-            <li><a href="/#consulting"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg><span>Consulting</span></a></li>
+            <li><a href="/consulting/"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg><span>Consulting</span></a></li>
             <li><a href="/about/"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg><span>About</span></a></li>
             <li><a href="/#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Contact</span></a></li>
           </ul>
@@ -124,112 +128,76 @@
           <a href="https://hostel-buddy.zunairkwj.workers.dev/"><img src="/assets/img/brands/hostel-buddy-logo.svg" alt="Hostel Buddy" width="968" height="172" style="width: 200px; height: auto" /></a>
         </div>
         <span class="label">Case study · Founder project</span>
-        <h1>Hostel Buddy: roommates and hostels for Pakistan</h1>
+        <h1>Hostel Buddy: a marketplace built on trust</h1>
         <p class="lede">
-          Hostel Buddy is a free website for students and young professionals in Pakistan who need a
-          place to live and someone to share it with. I came up with the idea, then designed and
-          built it on my own.
+          Hostel Buddy is my free platform for students and young professionals in Pakistan who need a
+          room, a roommate or both. It also gives hostel owners a proper place to be found. I founded
+          it, designed it and built it.
         </p>
         <div class="actions"><a class="btn btn-primary" href="https://hostel-buddy.zunairkwj.workers.dev/">Visit Hostel Buddy<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></div>
-        <div class="summary">
-          <p><strong>In short:</strong> Hostel Buddy matches roommates on budget, area and daily habits, and lets hostel owners list rooms, prices and photos for free. I built it with Next.js, PostgreSQL and Cloudflare Workers, including messaging, a listing review queue and an admin side. It is live and early: real users and listings are still to come.</p>
-        </div>
-
-        <dl class="fact-box">
-          <div>
-            <dt>My role</dt>
-            <dd>Founder, product, design and full-stack development</dd>
-          </div>
-          <div>
-            <dt>Cities</dt>
-            <dd>Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan</dd>
-          </div>
-          <div>
-            <dt>Stack</dt>
-            <dd>Next.js, React, TypeScript, PostgreSQL (Supabase), Zod, TanStack Query, Cloudflare Workers</dd>
-          </div>
-          <div>
-            <dt>Inspect</dt>
-            <dd><a href="https://hostel-buddy.zunairkwj.workers.dev/">the live site</a></dd>
-          </div>
-        </dl>
-
         <figure>
-          <img
-            src="/assets/img/hostel-buddy-home.webp"
-            alt="Hostel Buddy homepage with the heading Find a roommate you can actually live with, Get started and Browse buttons, and a house illustration"
-            width="1200"
-            height="750"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="/assets/img/hostel-buddy-home.webp" alt="Hostel Buddy homepage with the heading Find a roommate you can actually live with, Get started and Browse buttons, and a house illustration" width="1200" height="750" />
           <figcaption>The Hostel Buddy homepage.</figcaption>
         </figure>
-
-        <h2><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>The problem</h2>
-        <p>
-          In Pakistan, people mostly find roommates and hostels through Facebook groups, WhatsApp
-          forwards and word of mouth. Posts get buried, go out of date, can't be filtered and are
-          sometimes fake. You rarely know whether a stranger is a good fit until you have moved in,
-          and small hostel owners have no cheap place to be found beyond a signboard and a few
-          contacts.
-        </p>
-
-        <h2><svg class="icon" aria-hidden="true"><use href="#i-wrench" /></svg>What I built</h2>
-        <ul>
+        <div class="summary">
+          <p><strong>In short:</strong> Hostel Buddy matches roommates on budget, area and daily habits, and lets owners list a hostel free of charge. Every hostel is reviewed before it appears, and phone numbers in messages stay hidden until both people agree. It is live and at an early stage.</p>
+        </div>
+        <dl class="fact-box">
+          <div><dt>My role</dt><dd>Founder. I handled the product, the design and the development</dd></div>
+          <div><dt>Business</dt><dd>Roommate matching and hostel listings</dd></div>
+          <div><dt>Cities</dt><dd>Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad and Multan</dd></div>
+          <div><dt>Inspect</dt><dd><a href="https://hostel-buddy.zunairkwj.workers.dev/">The live site</a></dd></div>
+        </dl>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Where the market fails both sides</h2>
+        <p>Rooms are found through Facebook groups, WhatsApp forwards and somebody’s cousin. Posts go out of date, cannot be filtered and are sometimes invented. The first honest conversation about smoking takes place after the deposit.</p>
+        <p>Owners fare no better. A small hostel has a signboard, a few contacts and no affordable way to be discovered.</p>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-loop" /></svg>How the workflow connects</h2>
+        <ol class="timeline">
           <li>
-            <strong>Roommate matching:</strong> people post a room they have or a room they need, then
-            filter by budget, area and the habits that decide whether sharing works, such as sleep
-            time, smoking, food and study or work hours. Each result shows how well their habits line
-            up.
+            <span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg></span>
+            <h3>Post</h3>
+            <p>A person describes the room they have, or the room they need. An owner lists rooms, prices and photographs.</p>
           </li>
           <li>
-            <strong>Requests and messaging:</strong> people send requests and message each other
-            inside the platform, and can review each other after moving in.
+            <span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+            <h3>Review</h3>
+            <p>Hostels are checked before publication. A rejection comes with a reason, so the owner can correct it.</p>
           </li>
           <li>
-            <strong>Hostel listings:</strong> owners list a hostel for free with its city, address,
-            phone and WhatsApp, rooms and prices and up to 20 photos, then edit it and follow its
-            review status. Public hostel pages have call and WhatsApp buttons.
+            <span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg></span>
+            <h3>Match</h3>
+            <p>People filter by budget, area and the habits that decide whether sharing works: sleep, smoking, food and study.</p>
           </li>
           <li>
-            <strong>Admin:</strong> the team approves or rejects hostels with a reason, handles
-            reports, verifies people and manages content.
+            <span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></span>
+            <h3>Talk</h3>
+            <p>Requests and messages stay on the platform. Numbers appear only when both people agree.</p>
           </li>
           <li>
-            <strong>Search-friendly content:</strong> an FAQ, a safety page and guides written to be
-            found by search engines and AI assistants.
+            <span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-house" /></svg></span>
+            <h3>Move in</h3>
+            <p>Roommates can review each other afterwards, which encourages excellent behaviour beforehand.</p>
           </li>
-        </ul>
-
-        <h2><svg class="icon" aria-hidden="true"><use href="#i-split" /></svg>One decision: phone numbers stay hidden until both people agree</h2>
-        <p>
-          Roommate posts on social media usually start with a phone number, so anyone who reads the
-          post can call or message the person who wrote it. In Hostel Buddy, people talk inside the
-          platform first, and phone numbers in messages stay hidden until both sides agree to share
-          them.
-        </p>
-        <p>
-          <strong>The trade-off:</strong> it adds a step before two people can call each other, and
-          the platform has to carry the messaging. In return, people can post without exposing their
-          number to everyone who reads the listing. Hostel listings are the exception: an owner wants
-          to be called, so their number is shown on purpose.
-        </p>
-
+        </ol>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg>One platform, two sides</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>What users get</th><th>What the business gains</th></tr></thead>
+          <tbody>
+            <tr><td>Results that show how well two people’s habits agree</td><td>Better matches, and fewer complaints</td></tr>
+            <tr><td>Hostels that somebody has checked</td><td>A reputation worth protecting</td></tr>
+            <tr><td>Privacy until both sides agree</td><td>People who are willing to post at all</td></tr>
+            <tr><td>Free listings for owners</td><td>Supply first, because an empty marketplace convinces nobody</td></tr>
+          </tbody>
+        </table></div>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-split" /></svg>One decision: your number is not an advertisement</h2>
+        <p>A roommate post on social media usually begins with a telephone number, which means that everybody has it. Here, people talk first and share numbers second.</p>
+        <p><strong>The trade-off:</strong> one more step before a call. In return, nobody has to publish their number to find a room. Hostel owners are the exception, because they want to be called.</p>
         <h2><svg class="icon" aria-hidden="true"><use href="#i-flag" /></svg>Where it stands</h2>
-        <p>
-          The site is live on a temporary address and free to use. A credit system for paid actions
-          is built, but every price is set to zero while the site gathers its first real people and
-          hostels. Some sample roommate posts are on the site, clearly labelled as demo content.
-          Booking, hostel reviews and online payments were left out of the first version on
-          purpose.
-        </p>
-
-        <h2><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>What you can inspect</h2>
-        <p>
-          Open <a href="https://hostel-buddy.zunairkwj.workers.dev/">Hostel Buddy</a> to browse it
-          without an account, or create a profile to try posting and messaging.
-        </p>
+        <p>The site is live on a temporary address and free to use. Paid actions are built, with every price set to zero while the first real people and hostels arrive. Sample roommate posts are clearly labelled. Booking and online payment were left out of the first version on purpose.</p>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>What this could do for your business</h2>
+        <p>Property, tutors, clinics, transport or skilled trades: every marketplace sells the same thing, which is confidence in a stranger. Matching, review, private messaging and an admin desk are how you manufacture it.</p>
+        <p>I can design and build that system around your market, and advise you on what to leave out of the first version. That second part usually saves more money.</p>
+        <p class="muted">Built with Next.js, TypeScript, PostgreSQL and Cloudflare Workers.</p>
 
         <!-- related -->
         <h2><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>From the blog</h2>
@@ -258,7 +226,7 @@
           <p class="muted">Tell me who the two sides are, and why neither has left yet.</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a>
-            <a class="btn" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20am%20on%20your%20website%2C%20on%20the%20page%20%E2%80%9CHostel%20Buddy%3A%20roommates%20and%20hostels%20for%20Pakistan%E2%80%9D%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2Fwork%2Fhostel-buddy%2F"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a>
+            <a class="btn" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20am%20on%20your%20website%2C%20on%20the%20page%20%E2%80%9CHostel%20Buddy%3A%20a%20marketplace%20built%20on%20trust%E2%80%9D%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2Fwork%2Fhostel-buddy%2F"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a>
               <a class="btn" href="mailto:zunairkhawajaa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email</a>
             <a class="btn" href="/#work"><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>Back to work</a>
           </div>
@@ -279,6 +247,8 @@
               <li><a href="/work/"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg>Live projects</a></li>
               <li><a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>Blog</a></li>
               <li><a href="/tools/"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg>Tools</a></li>
+              <li><a href="/consulting/"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg>Consulting</a></li>
+              <li><a href="/ielts-band-calculator/"><svg class="icon" aria-hidden="true"><use href="#i-cap" /></svg>IELTS band calculator</a></li>
               <li><a href="/about/"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg>About</a></li>
             </ul>
           </nav>
@@ -293,7 +263,7 @@
             <p class="footer-title">Contact</p>
             <ul>
               <li><a href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a></li>
-              <li><a href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20am%20on%20your%20website%2C%20on%20the%20page%20%E2%80%9CHostel%20Buddy%3A%20roommates%20and%20hostels%20for%20Pakistan%E2%80%9D%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2Fwork%2Fhostel-buddy%2F"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a></li>
+              <li><a href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20am%20on%20your%20website%2C%20on%20the%20page%20%E2%80%9CHostel%20Buddy%3A%20a%20marketplace%20built%20on%20trust%E2%80%9D%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2Fwork%2Fhostel-buddy%2F"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a></li>
               <li><a href="mailto:zunairkhawajaa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>zunairkhawajaa@gmail.com</a></li>
               <li><a href="tel:+923324543705"><svg class="icon" aria-hidden="true"><use href="#i-tel" /></svg>+92 332 4543705</a></li>
             </ul>
@@ -306,10 +276,9 @@
       </div>
     </footer>
     <a class="wa-float meet-float" href="https://calendly.com/zunairkhawajaa" aria-label="Book a meeting" title="Book a meeting"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg></a>
-    <a class="wa-float" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20am%20on%20your%20website%2C%20on%20the%20page%20%E2%80%9CHostel%20Buddy%3A%20roommates%20and%20hostels%20for%20Pakistan%E2%80%9D%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2Fwork%2Fhostel-buddy%2F" aria-label="Chat with Zunair on WhatsApp">
+    <a class="wa-float" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20hope%20you%20are%20well.%20I%20am%20on%20your%20website%2C%20on%20the%20page%20%E2%80%9CHostel%20Buddy%3A%20a%20marketplace%20built%20on%20trust%E2%80%9D%2C%20and%20I%20would%20like%20to%20discuss%20how%20you%20could%20help%20me.%0A%0Ahttps%3A%2F%2Fkhzunair.github.io%2Fwork%2Fhostel-buddy%2F" aria-label="Chat with Zunair on WhatsApp">
       <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>
       <span>WhatsApp</span>
     </a>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c784dee92554b0c8b15b977b0fe7696"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
