@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hostel Buddy: Roommate Matching and Hostel Listings for Pakistan | Zunair Bin Zubair</title>
+    <title>Hostel Buddy: Roommate Finder for Pakistan | Zunair Bin Zubair</title>
     <meta
       name="description"
-      content="How I designed and built Hostel Buddy, a free platform for finding compatible roommates and checked hostel listings in Pakistan, on Next.js, PostgreSQL and Cloudflare Workers."
+      content="How I built Hostel Buddy, a free platform for finding compatible roommates and hostels in Pakistan, with Next.js, PostgreSQL and Cloudflare Workers."
     />
     <link rel="canonical" href="https://khzunair.github.io/work/hostel-buddy/" />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Zunair Bin Zubair" />
@@ -35,10 +35,9 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" /></noscript>
     <link rel="stylesheet" href="/styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
     <script src="/script.js" defer></script>
 
     <script type="application/ld+json">
@@ -68,22 +67,46 @@
     </script>
   </head>
   <body>
+    <!-- Icon shapes based on Lucide (lucide.dev), ISC licence -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.4 3.6a2 2 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 14.06A2 2 0 0 0 8.5 12.6l-5.6-1.45a.3.3 0 0 1 0-.58L8.500 9.120a2 2 0 0 0 1.440-1.440l1.450-5.590a.3.3 0 0 1 .58 0l1.440 5.590a2 2 0 0 0 1.440 1.440l5.590 1.450a.3.3 0 0 1 0 .58l-5.590 1.440a2 2 0 0 0-1.440 1.440l-1.450 5.600a.3.3 0 0 1-.58 0zM20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
+      <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.17-2.87L3 3M15 9l6-6"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42zM7.5 7.5h.01"/></symbol>
+      <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8z" /><path d="M8.9 7.4c-.2-.45-.4-.46-.6-.47h-.5a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.24c0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.18-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.84-2z" /></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="wordmark" aria-label="Zunair Bin Zubair, home"><span>&lt;</span>zunair<span> /&gt;</span></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-        <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="/" class="wordmark">Zunair Bin Zubair</a>
+        <nav class="nav" aria-label="Main">
           <ul class="nav-list">
-            <li><a href="/#services">Services</a></li>
-            <li><a href="/#work">Case studies</a></li>
-            <li><a href="/#experience">Experience</a></li>
-            <li><a href="/#about">About</a></li>
-            <li><a href="/#contact">Contact</a></li>
+            <li><a href="/work/" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg><span><span class="nav-live">Live </span>projects</span></a></li>
+            <li><a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg><span>Blog</span></a></li>
+            <li><a href="/tools/"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg><span>Tools</span></a></li>
+            <li><a href="/#consulting"><svg class="icon" aria-hidden="true"><use href="#i-compass" /></svg><span>Consulting</span></a></li>
+            <li><a href="/about/"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg><span>About</span></a></li>
+            <li><a href="/#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Contact</span></a></li>
           </ul>
-          <a class="btn btn-primary nav-cta" href="/#contact">Discuss a project</a>
         </nav>
+        <a class="btn btn-primary header-cta" href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a>
       </div>
     </header>
 
@@ -92,7 +115,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">Portfolio</a></li>
-            <li><a href="/#work">Case studies</a></li>
+            <li><a href="/#work">Work</a></li>
             <li><span aria-current="page">Hostel Buddy</span></li>
           </ol>
         </nav>
@@ -107,6 +130,7 @@
           place to live and someone to share it with. I came up with the idea, then designed and
           built it on my own.
         </p>
+        <div class="actions"><a class="btn btn-primary" href="https://hostel-buddy.zunairkwj.workers.dev/">Visit Hostel Buddy<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></div>
         <div class="summary">
           <p><strong>In short:</strong> Hostel Buddy matches roommates on budget, area and daily habits, and lets hostel owners list rooms, prices and photos for free. I built it with Next.js, PostgreSQL and Cloudflare Workers, including messaging, a listing review queue and an admin side. It is live and early: real users and listings are still to come.</p>
         </div>
@@ -142,7 +166,7 @@
           <figcaption>The Hostel Buddy homepage.</figcaption>
         </figure>
 
-        <h2>The problem</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>The problem</h2>
         <p>
           In Pakistan, people mostly find roommates and hostels through Facebook groups, WhatsApp
           forwards and word of mouth. Posts get buried, go out of date, can't be filtered and are
@@ -151,7 +175,7 @@
           contacts.
         </p>
 
-        <h2>What I built</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-wrench" /></svg>What I built</h2>
         <ul>
           <li>
             <strong>Roommate matching:</strong> people post a room they have or a room they need, then
@@ -178,7 +202,7 @@
           </li>
         </ul>
 
-        <h2>One decision: phone numbers stay hidden until both people agree</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-split" /></svg>One decision: phone numbers stay hidden until both people agree</h2>
         <p>
           Roommate posts on social media usually start with a phone number, so anyone who reads the
           post can call or message the person who wrote it. In Hostel Buddy, people talk inside the
@@ -192,7 +216,7 @@
           to be called, so their number is shown on purpose.
         </p>
 
-        <h2>Where it stands</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-flag" /></svg>Where it stands</h2>
         <p>
           The site is live on a temporary address and free to use. A credit system for paid actions
           is built, but every price is set to zero while the site gathers its first real people and
@@ -201,23 +225,42 @@
           purpose.
         </p>
 
-        <h2>What you can inspect</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>What you can inspect</h2>
         <p>
           Open <a href="https://hostel-buddy.zunairkwj.workers.dev/">Hostel Buddy</a> to browse it
           without an account, or create a profile to try posting and messaging.
         </p>
 
+        <!-- related -->
+        <h2><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>From the blog</h2>
+        <div class="posts posts-2">
+            <article class="post-card p-ielts">
+              <svg class="cover" viewBox="0 0 400 210" role="img" aria-label="A chat message reads: Mum here, new number, send money now. A warning sign sits beside it"><g class="box"><rect x="22" y="26" width="236" height="62" rx="16" /></g><rect class="solid" x="72" y="104" width="206" height="46" rx="16" /><circle class="tintless" cx="338" cy="92" r="42" /><use href="#i-alert" x="315" y="66" width="46" height="46" /><text x="40" y="52">Mum here, new number.</text><text x="40" y="75">Send money now!</text><text class="inv" x="92" y="133">Of course. How much?</text><path d="M22 182H378" class="dash" /></svg>
+              <div>
+                <p class="post-meta"><span>Security</span><time datetime="2026-12-26">26 December 2026</time><span>3 min read</span></p>
+                <h3><a href="/blog/whatsapp-scams-ai-cyber-security-2027/">Would you know if it was not really your mother texting?</a></h3>
+                <p class="muted">AI has made deception cheap. The verified figures, why it works on clever people, and seven habits that make you a disappointing target.</p>
+              </div>
+            </article>
+            <article class="post-card p-hostel">
+              <svg class="cover" viewBox="0 0 400 210" role="img" aria-label="Four steps: call the bank, save the evidence, file the complaint, keep the number"><path class="draw" pathLength="1" d="M56 88H344" /><g class="box"><circle cx="56" cy="88" r="32" /><circle cx="152" cy="88" r="32" /><circle cx="344" cy="88" r="32" /></g><circle class="solid" cx="248" cy="88" r="40" /><use href="#i-tel" x="42" y="74" width="28" height="28" /><use href="#i-file" x="138" y="74" width="28" height="28" /><g class="inv"><use href="#i-shield" x="231" y="71" width="34" height="34" /></g><use href="#i-tag" x="330" y="74" width="28" height="28" /><text x="56" y="152" text-anchor="middle">Bank</text><text x="152" y="152" text-anchor="middle">Evidence</text><text x="248" y="160" text-anchor="middle">Complaint</text><text x="344" y="152" text-anchor="middle">Number</text></svg>
+              <div>
+                <p class="post-meta"><span>Security</span><time datetime="2026-12-26">26 December 2026</time><span>3 min read</span></p>
+                <h3><a href="/blog/nccia-complaint-online/">Robbed online? Complain properly.</a></h3>
+                <p class="muted">The official portal, the helpline and the evidence that matters. A calm guide for a thoroughly irritating day.</p>
+              </div>
+            </article>
+        </div>
+          <!-- /related -->
+
         <div class="cta-box">
-          <h2>Building a marketplace or listing platform?</h2>
-          <p class="muted">Tell me what you are building, your current stack and your deadline.</p>
+          <h2>Building a marketplace?</h2>
+          <p class="muted">Tell me who the two sides are, and why neither has left yet.</p>
           <div class="actions">
-            <a
-              class="btn btn-primary"
-              href="mailto:zunairkhawajaa@gmail.com?subject=Project%20inquiry&amp;body=Problem%3A%0D%0A%0D%0ACurrent%20stack%3A%0D%0A%0D%0ADeadline%3A%0D%0A"
-              >Discuss a project</a
-            >
-            <a class="btn btn-ghost" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20read%20your%20case%20study%20and%20would%20like%20to%20discuss%20a%20project.">WhatsApp +92 332 4543705</a>
-            <a class="btn btn-ghost" href="/#work">Back to case studies</a>
+            <a class="btn btn-primary" href="https://calendly.com/zunairkhawajaa"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Book a meeting</a>
+            <a class="btn" href="https://wa.me/923324543705?text=Hello%20Zunair%2C%20I%20would%20like%20to%20arrange%20a%20discussion."><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a>
+              <a class="btn" href="mailto:zunairkhawajaa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email</a>
+            <a class="btn" href="/#work"><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>Back to work</a>
           </div>
         </div>
       </div>
@@ -225,21 +268,22 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div>
-          <p>© 2026 Zunair Bin Zubair · React Native &amp; Full-Stack Engineer</p>
-          <p><a href="tel:+923324543705">+92 332 4543705</a> · <a href="mailto:zunairkhawajaa@gmail.com">zunairkhawajaa@gmail.com</a></p>
-          <p>Founder of <a href="https://dawnprowear.com/">Dawn Prowear</a>, custom team uniforms made in Sialkot.</p>
-        </div>
+        <p>© 2026 Zunair Bin Zubair. Entrepreneur, software engineer, AI orchestrator and CEO.</p>
         <ul class="footer-links">
-          <li><a href="/">Portfolio</a></li>
-          <li><a href="https://github.com/khzunair">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">LinkedIn</a></li>
-          <li><a href="https://hostel-buddy.zunairkwj.workers.dev/">Hostel Buddy</a></li>
+          <li><a href="/work/"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg>Live projects</a></li>
+          <li><a href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>Blog</a></li>
+          <li><a href="/tools/"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg>Tools</a></li>
+          <li><a href="/about/"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg>About</a></li>
+          <li><a href="https://github.com/khzunair" rel="me"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/" rel="me"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a></li>
+          <li><a href="mailto:zunairkhawajaa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>zunairkhawajaa@gmail.com</a></li>
+          <li><a href="https://wa.me/923324543705?text=Hello%20Zunair%2C%20I%20would%20like%20to%20arrange%20a%20discussion."><svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a></li>
+          <li><a href="tel:+923324543705"><svg class="icon" aria-hidden="true"><use href="#i-tel" /></svg>+92 332 4543705</a></li>
         </ul>
       </div>
     </footer>
-    <a class="wa-float" href="https://wa.me/923324543705?text=Hi%20Zunair%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." aria-label="Chat with Zunair on WhatsApp">
-      <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8z" /><path d="M8.9 7.4c-.2-.45-.4-.46-.6-.47h-.5a1 1 0 0 0-.72.34 3 3 0 0 0-.94 2.24c0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.43-2.18-1.35-.8-.72-1.35-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.13-.6-1.47-.84-2z" /></svg>
+    <a class="wa-float" href="https://wa.me/923324543705?text=Hello%20Zunair%2C%20I%20would%20like%20to%20arrange%20a%20discussion." aria-label="Chat with Zunair on WhatsApp">
+      <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp" /></svg>
       <span>WhatsApp</span>
     </a>
   </body>

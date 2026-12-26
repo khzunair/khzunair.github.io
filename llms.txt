@@ -1,27 +1,67 @@
 # Zunair Bin Zubair
 
-> Pakistan-based React Native and full-stack engineer. I develop, upgrade and orchestrate the systems a business runs on: mobile and web apps, workflow automation and practical AI. I have worked across construction tech, export business, agritech, computer vision and AI. I troubleshoot and maintain React Native apps, connect React or Next.js front ends to Node.js, Firebase or PostgreSQL, and build simple CRM tools for tracking inquiries, quotes and follow-ups. I work independently and remotely, and I am available for remote projects and USD-paid roles.
+> Zunair Bin Zubair (also known as Zunair Khawaja) is an entrepreneur, software engineer, AI orchestrator and CEO based in Pakistan. Founder and CEO of Dawn Prowear, a custom sportswear exporter, and founder of Hostel Buddy. Available for contracts, consultations, meetings and business discussions.
 
-- Location: Pakistan (UTC+5), remote only
+- Location: Pakistan (UTC+5); meetings are held online
 - Email: zunairkhawajaa@gmail.com
+- Book a 30-minute meeting: https://calendly.com/zunairkhawajaa
 - Phone and WhatsApp: +92 332 4543705
 - GitHub: https://github.com/khzunair
 - LinkedIn: https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/
-- Founder of Dawn Prowear, custom team uniforms: https://dawnprowear.com/
+- Founder and CEO of Dawn Prowear, custom team uniforms: https://dawnprowear.com/
 
-## Services
+## Consulting
 
-- React Native troubleshooting and maintenance: diagnosis and fixes for deep links, sign-in failures and push notifications that open the wrong screen. Diagnosis and implementation can be separate pieces of work when scope is unclear.
-- Full-stack product development: new features, third-party integrations and improvements inside an existing React, Next.js and Node.js codebase.
-- CRM and business automation: collecting inquiry details, assigning an owner and tracking the next follow-up.
+- Mobile and web products: React Native, Next.js and Node.js, new or inherited. Diagnosis and implementation can be agreed separately.
+- AI orchestration: AI models given one job, clear limits and a way to be checked, such as marking an essay or ranking résumés against a job description.
+- CRM and automation: every enquiry recorded, owned and followed up.
+- Custom sportswear and export: samples, minimum orders and delivery for team uniforms from Sialkot.
+
+## Insights
+
+- A quotation should not require an interrogation: collect the order, buyer details and design in one request.
+- A signal without a track record is merely an opinion: show past test results beside every signal.
+- An email address is not a credential: review professional details before granting access.
+- A mistake corrected once is not a mistake cured: bring errors back at longer intervals.
 
 ## Case studies
 
+- [IELTS Mastery](https://khzunair.github.io/work/ielts-mastery/): an AI study app that sets IELTS practice for all four skills, estimates a band with a reason for each criterion, and brings mistakes back at increasing intervals until they are fixed. New sets adapt to weak question types. Zunair set the concept and requirements and directed the AI-assisted build. Bands are estimates, not official scores. Demo video: https://khzunair.github.io/assets/video/ielts-mastery-demo.mp4
+- [Innovo Trader](https://khzunair.github.io/work/innovo-trader/): a read-only research and practice tool for gold, currencies and crypto, built with Python, FastAPI and JavaScript. It shows how often each signal failed in past testing, checks a planned trade against the trader's own rules, and never places an order. Not financial advice. Demo video: https://khzunair.github.io/assets/video/innovo-trader-demo.mp4
 - [Hostel Buddy roommates and hostels](https://khzunair.github.io/work/hostel-buddy/): a free platform I founded and built for Pakistan, matching roommates on budget, area and habits, with checked hostel listings, in-platform messaging and an admin review queue. Live site: https://hostel-buddy.zunairkwj.workers.dev/
 - [Tameer.ai construction marketplace](https://khzunair.github.io/work/tameer-ai/): React Native app, sign-in, deep links, Firebase push notifications, Next.js web platform and operations CRM.
 - [Dawn Prowear quote workflow](https://khzunair.github.io/work/dawn-prowear/): quote requests and browser-based order planning tools for a custom sportswear business.
 - [MedEdPort video platform](https://khzunair.github.io/work/mededport/): sign-up verification with screening, video upload and streaming APIs, and engagement features.
 
-## Portfolio
+## Other projects
 
-- [Homepage](https://khzunair.github.io/): services, case studies, experience, skills, FAQ and contact details.
+- Planteria: a React Native app that detects plant diseases from a photo with a CNN model, plus a plant marketplace. Demo: https://youtu.be/uYJc3JNPHp4
+- HireFlow: résumé scoring against a job description with retrieval-augmented generation, built by a team of three in a 24-hour hackathon. Demo: https://youtu.be/RRopdNR0Mxg
+- Career Navigator: AI-generated career roadmaps and skill-gap analysis.
+
+## Tools
+
+- Claude first, for reasoning, writing, research and software (Claude Code), with OpenAI, Gemini, retrieval-augmented generation, TensorFlow and scikit-learn. Full list: https://khzunair.github.io/tools/
+
+## Articles
+
+- [The markets are closed. Your homework is not.](https://khzunair.github.io/blog/gold-forex-market-closed-christmas-2026/) (2026-12-26): Gold and forex are closed for Christmas and the weekend and reopen on Monday 28 December 2026. Here are the hours in Pakistan time, and how to use the pause.
+- [Gold reached $5,500, then remembered gravity.](https://khzunair.github.io/blog/gold-price-record-and-fall-2026/) (2026-12-26): Gold passed $5,500 an ounce in January 2026 and now trades near $3,637. Why it fell, what the World Gold Council expects in 2027, and how to think about it.
+- [Would you know if it was not really your mother texting?](https://khzunair.github.io/blog/whatsapp-scams-ai-cyber-security-2027/) (2026-12-26): AI has made fraud cheap and convincing. The verified cyber crime figures for 2026, why Pakistanis are targeted through WhatsApp, and seven habits that help.
+- [Is computer science dead? No, but the first rung is missing.](https://khzunair.github.io/blog/scope-of-computer-science-2027/) (2026-12-26): Software jobs are still forecast to grow, yet young graduates are being hired less. What the data says about computer science in 2027, and how to get in.
+- [The IELTS fee in Pakistan, and how to pay it only once](https://khzunair.github.io/blog/ielts-exam-fee-in-pakistan/) (2026-12-26): The IELTS exam fee in Pakistan is about Rs75,600 to Rs76,240 for Academic and General. UKVI, Life Skills and retake fees, refund rules and ways to save.
+- [Robbed online? Complain properly.](https://khzunair.github.io/blog/nccia-complaint-online/) (2026-12-26): How to file an NCCIA complaint in Pakistan: the official portal, helpline 1799, the evidence to keep and what happens next after online fraud or blackmail.
+- [What a 5 marla house costs before you change your mind](https://khzunair.github.io/blog/5-marla-house-construction-cost/) (2026-12-26): A double-storey 5 marla house in Lahore costs about Rs1.18 crore to build with standard finishing. Grey structure, materials, city differences and savings.
+- [The robot will not steal your trowel. It will correct your estimate.](https://khzunair.github.io/blog/ai-in-construction-2027/) (2026-12-26): AI in construction is already pricing work, printing layouts and driving excavators. What is real in 2026, what it means for workers and what comes next.
+- [How to trade in Pakistan without annoying the State Bank](https://khzunair.github.io/blog/is-forex-trading-legal-in-pakistan/) (2026-12-26): Shares and futures are legal in Pakistan through SECP-licensed brokers. Offshore forex apps are not. What the 2026 crypto law allows, and how to check a broker.
+- [IELTS in 2027: what is changing, and what your cousin made up](https://khzunair.github.io/blog/ielts-changes-2027/) (2026-12-26): Paper-based IELTS is ending and tests are moving to computer. No new format or scoring has been announced for 2027. Confirmed changes, rumours and useful tips.
+- [Your crops have been trying to tell you something](https://khzunair.github.io/blog/ai-in-agriculture-pakistan/) (2026-12-26): Pests and disease destroy up to 40% of the world’s crops each year. How AI, phone cameras and satellites can help farmers in Pakistan, and where they fail.
+- [America has raised the price of hiring you](https://khzunair.github.io/blog/us-prevailing-wage-rule-2027/) (2026-12-26): From 9 February 2027, US employers must meet higher wage levels for H-1B, H-1B1, E-3 and PERM filings. The new levels, who is affected and how to prepare.
+
+## Pages
+
+- [Homepage](https://khzunair.github.io/): project gallery, insights, tools, blog, consulting, FAQ and contact
+- [Work](https://khzunair.github.io/work/): all nine projects compared, with live sites and demos
+- [Tools](https://khzunair.github.io/tools/): the full set of tools and what each is for
+- [Blog](https://khzunair.github.io/blog/): sourced articles; RSS at https://khzunair.github.io/feed.xml
+- [About](https://khzunair.github.io/about/): ventures, expertise, experience, skills and education
