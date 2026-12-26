@@ -2,24 +2,23 @@
 
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}" /></svg>`;
 
-// Hero: the title, its sentence and the portrait's colour change together. Choosing a title stops the rotation.
-const roles = document.querySelector(".roles");
-if (roles) {
-  const swaps = document.querySelectorAll(".role, .swap");
-  const chips = roles.querySelectorAll("button");
-  const portrait = document.querySelector(".portrait");
-  let current = 0;
-  const show = (i) => {
-    current = i;
-    swaps.forEach((s) => [...s.children].forEach((el, n) => el.classList.toggle("on", n === i)));
-    chips.forEach((c, n) => c.setAttribute("aria-pressed", n === i));
-    portrait.style.setProperty("--field", chips[i].dataset.colour);
-  };
-  const timer = matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? null
-    : setInterval(() => show((current + 1) % chips.length), 4000);
-  chips.forEach((chip, i) => chip.addEventListener("click", () => { clearInterval(timer); show(i); }));
-}
+// One timer for everything: the hero title, its sentence and tab, the portrait and the buttons change together.
+// Pages without the hero change only their meeting buttons. Choosing a tab stops the rotation on that colour.
+const themes = [["--dawn", "--ink"], ["--mededport", "--bg"], ["--ielts", "--bg"]]; // background, text
+const swaps = document.querySelectorAll(".role, .swap");
+const chips = document.querySelectorAll(".roles button");
+let current = 0;
+const show = (i) => {
+  current = i;
+  swaps.forEach((s) => [...s.children].forEach((el, n) => el.classList.toggle("on", n === i)));
+  chips.forEach((c, n) => c.setAttribute("aria-pressed", n === i));
+  document.documentElement.style.setProperty("--accent", `var(${themes[i][0]})`);
+  document.documentElement.style.setProperty("--on-accent", `var(${themes[i][1]})`);
+};
+const timer = matchMedia("(prefers-reduced-motion: reduce)").matches
+  ? null
+  : setInterval(() => show((current + 1) % themes.length), 4000);
+chips.forEach((chip, i) => chip.addEventListener("click", () => { clearInterval(timer); show(i); }));
 
 // Booking links open Calendly in a pop-up. Its files load on the first click only; if they fail, the link opens normally.
 document.addEventListener("click", (e) => {

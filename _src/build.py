@@ -117,8 +117,8 @@ def yt(vid, name):
 TAMEER = '<span class="brand-shot">' + img("brands/tameer-ai-logo.svg", "Tameer.ai logo", 164, 40) + img("tameer-ai-marketplace-banner.webp", "Tameer.ai marketplace banner with construction products", 1200, 400) + "</span>"
 # css class, size, media, icon, name, case-study slug, role, text, main button
 PROJECTS = [
-    ("c-dawn", "lg", img("dawn-prowear-home.webp", "Dawn Prowear home page: Custom team uniforms, built to perform", 1200, 539), "crown", "Dawn Prowear", "dawn-prowear", "Founder and CEO", "Custom team uniforms, made in Sialkot and shipped worldwide. I run the company and wrote its quotation system.", visit("https://dawnprowear.com/", "dawnprowear.com")),
-    ("c-tameer", "lg", TAMEER, "building", "Tameer.ai", "tameer-ai", "Core developer and mobile lead", "A construction marketplace. I built its React Native app from the first commit and led the mobile team.", visit("https://tameer.ai/", "tameer.ai")),
+    ("c-dawn", "lg", img("dawn-prowear-home.webp", "Dawn Prowear home page: Custom team uniforms, built to perform", 1200, 539), "crown", "Dawn Prowear", "dawn-prowear", "Founder and CEO", "Custom team uniforms, made in Sialkot and shipped worldwide. I run the company and developed the tech part myself, with my bare hands.", visit("https://dawnprowear.com/", "dawnprowear.com")),
+    ("c-tameer", "lg", TAMEER, "building", "Tameer.ai", "tameer-ai", "Core software engineer", "A construction marketplace. Worked as a core software engineer in the team, and contributed to the system, performance, development, AI and mobile app.", visit("https://tameer.ai/", "tameer.ai")),
     ("c-ielts", "lg", video("ielts-mastery", "Preview of IELTS Mastery: an essay is written against the clock, then marked with an estimated band of 6.5", 1000, 716), "cap", "IELTS Mastery", "ielts-mastery", "Concept and direction", "An AI study app that sets IELTS practice, estimates your band and brings your mistakes back until you fix them.", demo("ielts-mastery", "IELTS Mastery", "1:12")),
     ("c-innovo", "lg", video("innovo-trader", "Preview of Innovo Trader: a practice trade plays out on a gold price chart with the dates hidden", 1000, 508), "candles", "Innovo Trader", "innovo-trader", "Creator", "Most trading tools tell you when to trade. This one also tells you when not to. For research, not financial advice.", demo("innovo-trader", "Innovo Trader", "1:00")),
     ("c-hostel", "", img("hostel-buddy-home.webp", "Hostel Buddy home page: Find a roommate you can actually live with", 1200, 750), "house", "Hostel Buddy", "hostel-buddy", "Founder", "Roommate matching and hostel listings for Pakistan, live and free of charge.", visit("https://hostel-buddy.zunairkwj.workers.dev/", "Hostel Buddy")),
@@ -239,6 +239,7 @@ def page(url, title, desc, main, graph, og="og-image.png", noindex=False, kind="
 
     <footer class="site-footer"></footer>
 
+    <a class="wa-float meet-float" href="{MEET}" aria-label="Book a meeting" title="Book a meeting">{ic("calendar")}</a>
     <a class="wa-float" href="{WA}" aria-label="Chat with Zunair on WhatsApp">
       {ic("whatsapp", "icon-fill")}
       <span>WhatsApp</span>
