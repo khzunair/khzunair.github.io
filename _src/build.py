@@ -310,7 +310,7 @@ def build_blog():
         <p class="lede">Markets, software, artificial intelligence and the business of making things. I name my sources, so you may argue with them directly.</p>
         <div class="posts">{"".join(post_card(p, i == 0) for i, p in enumerate(POSTS))}
         </div>
-        <p><a class="icon-link" href="/feed.xml">{ic("rss")}Follow by RSS</a></p>
+        <p><a class="icon-link" href="https://www.linkedin.com/in/zunair-bin-zubair-9059421a3/">{ic("linkedin")}Follow on LinkedIn</a></p>
       </div>
     </main>'''
     write("blog/index.html", page("/blog/", "Blog on Markets, AI and Software | Zunair Bin Zubair", "Sourced articles by Zunair Bin Zubair on gold and trading, AI, computer science careers, IELTS, construction, agriculture and cyber security.", main,
