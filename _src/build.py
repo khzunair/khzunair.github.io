@@ -7,6 +7,7 @@
 It refreshes the header, footer and icons on every page, fills the <!-- gallery --> and
 <!-- posts --> markers, and writes /blog/, /feed.xml and /sitemap.xml. It stops on a broken link.
 To add a post, copy a file in _src/posts/ and change the lines above the first ---.
+Files in _src/drafts/ appear only in the preview and stay out of Git; move one to _src/posts/ to approve it.
 """
 import datetime, functools, glob, html, http.server, json, os, re, shutil, sys, tempfile, urllib.parse
 
@@ -252,7 +253,7 @@ def load(path):
     return p
 
 
-ALL = sorted(map(load, glob.glob("_src/posts/*.html")), key=lambda p: (p["date"], p.get("order", "0")), reverse=True)
+ALL = sorted(map(load, glob.glob("_src/posts/*.html") + (glob.glob("_src/drafts/*.html") if PREVIEW else [])), key=lambda p: (p["date"], p.get("order", "0")), reverse=True)
 POSTS = [p for p in ALL if PREVIEW or not p["later"]]
 LIVE = [p for p in ALL if not p["later"]]
 
