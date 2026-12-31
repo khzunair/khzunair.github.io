@@ -51,6 +51,9 @@
 
 ## Articles
 
+- [Two invoices reach customs. Only one is taken seriously.](https://khzunair.github.io/blog/proforma-invoice-vs-commercial-invoice/) (2026-12-30): A proforma invoice is a formal quotation before shipment. A commercial invoice is the bill customs uses. The differences, the order to send them and follow-ups.
+- [Pakistan sold $2.13 billion of brainwork. Did you get a share?](https://khzunair.github.io/blog/pakistan-it-exports-2027/) (2026-12-29): Pakistan’s IT exports reached $2.13 billion in July to November 2026, up 18%. What the figures mean, how freelancers did and how to win foreign clients.
+- [One order, seven handovers. Where does yours fall?](https://khzunair.github.io/blog/quote-to-cash-process/) (2026-12-28): The quote to cash process in plain English: seven steps from enquiry to payment, what must connect at each one and how to find the gap that costs you orders.
 - [Your best client is waiting for a reply you forgot to send](https://khzunair.github.io/blog/crm-for-exporters/) (2026-12-27): What a CRM for manufacturers and exporters should do, from enquiry to paid invoice. Real screens from my Sialkot sportswear business, shown with demo data.
 - [America has not banned your job. It has started counting it.](https://khzunair.github.io/blog/us-offshoring-review-pakistan-india/) (2026-12-27): Trump’s offshoring memorandum of 24 December 2026 orders two reviews and bans nothing yet. What it means for IT firms and freelancers in Pakistan and India.
 - [The markets are closed. Your homework is not.](https://khzunair.github.io/blog/gold-forex-market-closed-christmas-2026/) (2026-12-26): Gold and forex are closed for Christmas and the weekend and reopen on Monday 28 December 2026. Here are the hours in Pakistan time, and how to use the pause.
